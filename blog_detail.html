@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>博客详情 - 轩轩的个人网站</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/index.css">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <!-- 图标 -->
+    <link rel="icon" href="images/favicon.ico" type="image/x-icon">
+</head>
+<body>
+<!-- 头部导航 -->
+<header class="header">
+    <div class="container">
+        <nav class="navbar">
+            <a href="index.html" class="logo">
+                <i class="fas fa-code"></i>
+                <span>轩轩的技术博客</span>
+            </a>
+
+            <ul class="nav-links">
+                <li><a href="index.html"><i class="fas fa-home"></i> 首页</a></li>
+                <li><a href="index.html#blogs"><i class="fas fa-blog"></i> 技术博客</a></li>
+                <li><a href="index.html#learning"><i class="fas fa-graduation-cap"></i> 学习记录</a></li>
+                <li><a href="message.html"><i class="fas fa-comments"></i> 留言板</a></li>
+                <li><a href="admin/login.html"><i class="fas fa-user-shield"></i> 后台管理</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<!-- 主要内容区 -->
+<div class="container">
+    <div class="main-content">
+        <!-- 左侧内容区 -->
+        <main class="content-area">
+            <!-- 博客详情 -->
+            <div class="card blog-detail">
+                <div class="blog-header">
+                    <h1 class="blog-title" id="blogTitle">加载中...</h1>
+                    <div class="blog-meta">
+                        <span><i class="far fa-clock"></i> <span id="blogTime">--</span></span>
+                        <span><i class="far fa-folder"></i> <span id="blogCategory">--</span></span>
+                        <span><i class="far fa-eye"></i> <span id="blogViews">0</span> 浏览</span>
+                        <span><i class="far fa-edit"></i> <span id="blogUpdate">--</span></span>
+                    </div>
+
+                    <!-- 博客封面 -->
+                    <div class="blog-cover-large" id="blogCover">
+                        <!-- 封面图将通过JavaScript动态加载 -->
+                    </div>
+                </div>
+
+                <div class="blog-content" id="blogContent">
+                    <!-- 博客内容将通过JavaScript动态加载 -->
+                    <div class="loading">
+                        <div class="spinner"></div>
+                        <span style="margin-left: 10px;">加载博客内容中...</span>
+                    </div>
+                </div>
+
+                <!-- 标签 -->
+                <div class="blog-tags">
+                    <span class="tag-label"><i class="fas fa-tags"></i> 标签：</span>
+                    <div id="blogTags">
+                        <!-- 标签将通过JavaScript动态加载 -->
+                    </div>
+                </div>
+
+                <!-- 上一篇/下一篇 -->
+                <div class="blog-navigation">
+                    <div class="nav-item prev" id="prevBlog">
+                        <div class="nav-label"><i class="fas fa-arrow-left"></i> 上一篇</div>
+                        <div class="nav-title">没有了</div>
+                    </div>
+                    <div class="nav-item next" id="nextBlog">
+                        <div class="nav-label">下一篇 <i class="fas fa-arrow-right"></i></div>
+                        <div class="nav-title">没有了</div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- 右侧侧边栏 -->
+        <aside class="sidebar">
+            <!-- 作者信息 -->
+            <div class="card sidebar-widget">
+                <div class="widget-title">关于作者</div>
+                <div class="author-info">
+                    <div class="author-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="author-name">轩轩</div>
+                    <div class="author-bio">
+                        全栈技术学习者，热爱编程与分享。专注于Java、PHP、Web开发等技术的学习与实践。
+                    </div>
+                    <div style="margin-top: 15px;">
+                        <a href="message.html" class="btn" style="width: 100%;">
+                            <i class="fas fa-comment-dots"></i> 联系作者
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 目录导航 -->
+            <div class="card sidebar-widget">
+                <div class="widget-title">文章目录</div>
+                <div class="toc" id="toc">
+                    <!-- 目录将通过JavaScript动态生成 -->
+                    <div class="toc-empty">
+                        正在生成目录...
+                    </div>
+                </div>
+            </div>
+
+            <!-- 相关文章 -->
+            <div class="card sidebar-widget">
+                <div class="widget-title">相关文章</div>
+                <div class="related-posts" id="relatedPosts">
+                    <!-- 相关文章将通过JavaScript动态加载 -->
+                    <div class="loading" style="padding: 20px;">
+                        <div class="spinner"></div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+    </div>
+</div>
+
+<!-- 页脚 -->
+<footer class="footer">
+    <div class="container">
+        <div class="footer-links">
+            <a href="index.html">首页</a>
+            <a href="index.html#blogs">技术博客</a>
+            <a href="index.html#learning">学习记录</a>
+            <a href="message.html">留言板</a>
+            <a href="admin/login.html">后台管理</a>
+        </div>
+
+        <div class="copyright">
+            <p>&copy; <span class="current-year">2025</span> 轩轩的个人网站. 保留所有权利.</p>
+            <p>分享技术，共同进步</p>
+        </div>
+    </div>
+</footer>
+
+<!-- JavaScript -->
+<script src="js/common.js"></script>
+<script>
+    // 博客详情页专用脚本
+    document.addEventListener('DOMContentLoaded', function() {
+        // 从URL获取博客ID
+        const urlParams = new URLSearchParams(window.location.search);
+        const blogId = urlParams.get('id');
+
+        if (!blogId) {
+            document.getElementById('blogTitle').textContent = '博客不存在';
+            document.getElementById('blogContent').innerHTML = `
+                    <div class="error-message">
+                        <i class="fas fa-exclamation-circle"></i>
+                        <h3>未找到指定的博客</h3>
+                        <p>请检查URL是否正确，或返回<a href="index.html">首页</a>浏览其他博客。</p>
+                    </div>
+                `;
+            return;
+        }
+
+        // 加载博客详情
+        loadBlogDetail(blogId);
+
+        // 生成目录
+        generateTOC();
+    });
+
+    // 加载博客详情
+    async function loadBlogDetail(id) {
+        try {
+            const response = await fetch(`php/blog_api.php?action=detail&id=${id}`);
+            const data = await response.json();
+
+            if (data.code === 0) {
+                const blog = data.data.blog;
+
+                // 更新页面内容
+                document.getElementById('blogTitle').textContent = blog.title;
+                document.getElementById('blogTime').textContent = Common.formatDate(blog.create_time, 'YYYY-MM-DD HH:mm');
+                document.getElementById('blogCategory').textContent = blog.category;
+                document.getElementById('blogViews').textContent = blog.view_count;
+                document.getElementById('blogUpdate').textContent = Common.formatDate(blog.update_time, 'YYYY-MM-DD HH:mm');
+                document.getElementById('blogContent').innerHTML = blog.content;
+
+                // 更新封面图
+                const coverContainer = document.getElementById('blogCover');
+                if (blog.cover) {
+                    coverContainer.innerHTML = `
+                            <img src="${blog.cover}" alt="${blog.title}" class="cover-image">
+                        `;
+                } else {
+                    coverContainer.innerHTML = `
+                            <div class="default-cover-large">
+                                <i class="fas fa-file-alt"></i>
+                            </div>
+                        `;
+                }
+
+                // 更新标签
+                const tagsContainer = document.getElementById('blogTags');
+                const tags = blog.category.split(',').map(tag => tag.trim());
+                tagsContainer.innerHTML = tags.map(tag =>
+                    `<span class="tag-item">${tag}</span>`
+                ).join('');
+
+                // 更新上一篇/下一篇
+                updateBlogNavigation(data.data.prev, data.data.next);
+
+                // 加载相关文章
+                loadRelatedPosts(blog.category, id);
+
+                // 更新页面标题
+                document.title = `${blog.title} - 轩轩的个人网站`;
+
+                // 添加样式
+                addBlogDetailStyles();
+            } else {
+                throw new Error(data.msg);
+            }
+        } catch (error) {
+            console.error('加载博客详情失败:', error);
+            document.getElementById('blogTitle').textContent = '加载失败';
+            document.getElementById('blogContent').innerHTML = `
+                    <div class="error-message">
+                        <i class="fas fa-exclamation-circle"></i>
+                        <h3>加载博客失败</h3>
+                        <p>${error.message}</p>
+                        <p>请刷新页面重试，或返回<a href="index.html">首页</a>。</p>
+                    </div>
+                `;
+        }
+    }
+
+    // 更新博客导航
+    function updateBlogNavigation(prevBlog, nextBlog) {
+        const prevElement = document.getElementById('prevBlog');
+        const nextElement = document.getElementById('nextBlog');
+
+        if (prevBlog) {
+            prevElement.innerHTML = `
+                    <a href="blog_detail.html?id=${prevBlog.id}" class="nav-link">
+                        <div class="nav-label"><i class="fas fa-arrow-left"></i> 上一篇</div>
+                        <div class="nav-title">${prevBlog.title}</div>
+                    </a>
+                `;
+        }
+
+        if (nextBlog) {
+            nextElement.innerHTML = `
+                    <a href="blog_detail.html?id=${nextBlog.id}" class="nav-link">
+                        <div class="nav-label">下一篇 <i class="fas fa-arrow-right"></i></div>
+                        <div class="nav-title">${nextBlog.title}</div>
+                    </a>
+                `;
+        }
+    }
+
+    // 生成目录
+    function generateTOC() {
+        const content = document.getElementById('blogContent');
+        const headings = content.querySelectorAll('h2, h3, h4');
+        const toc = document.getElementById('toc');
+
+        if (headings.length === 0) {
+            toc.innerHTML = '<div class="toc-empty">本文暂无目录</div>';
+            return;
+        }
+
+        let html = '<ul class="toc-list">';
+        headings.forEach((heading, index) => {
+            // 如果没有id，添加一个
+            if (!heading.id) {
+                heading.id = `heading-${index}`;
+            }
+
+            const level = parseInt(heading.tagName.substring(1));
+            const indent = (level - 2) * 20;
+
+            html += `
+                    <li class="toc-item toc-level-${level}" style="padding-left: ${indent}px;">
+                        <a href="#${heading.id}" class="toc-link">
+                            <i class="fas fa-caret-right"></i> ${heading.textContent}
+                        </a>
+                    </li>
+                `;
+        });
+        html += '</ul>';
+
+        toc.innerHTML = html;
+
+        // 添加点击事件
+        toc.querySelectorAll('.toc-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href').substring(1);
+                const targetElement = document.getElementById(targetId);
+
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 100,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    }
+
+    // 加载相关文章
+    async function loadRelatedPosts(category, excludeId) {
+        try {
+            const response = await fetch(`php/blog_api.php?action=category&category=${encodeURIComponent(category)}&limit=5`);
+            const data = await response.json();
+
+            if (data.code === 0) {
+                const relatedContainer = document.getElementById('relatedPosts');
+                const relatedBlogs = data.data.filter(blog => blog.id != excludeId).slice(0, 3);
+
+                if (relatedBlogs.length === 0) {
+                    relatedContainer.innerHTML = '<div class="no-related">暂无相关文章</div>';
+                    return;
+                }
+
+                let html = '<ul class="related-list">';
+                relatedBlogs.forEach(blog => {
+                    html += `
+                            <li class="related-item">
+                                <a href="blog_detail.html?id=${blog.id}" class="related-link">
+                                    <i class="fas fa-file-alt"></i>
+                                    <span class="related-title">${blog.title}</span>
+                                </a>
+                            </li>
+                        `;
+                });
+                html += '</ul>';
+
+                relatedContainer.innerHTML = html;
+            }
+        } catch (error) {
+            console.error('加载相关文章失败:', error);
+        }
+    }
+
+    // 添加博客详情样式
+    function addBlogDetailStyles() {
+        const style = document.createElement('style');
+        style.textContent = `
+                .blog-detail {
+                    margin-bottom: 30px;
+                }
+
+                .blog-header {
+                    margin-bottom: 30px;
+                }
+
+                .blog-title {
+                    font-size: 28px;
+                    font-weight: bold;
+                    color: #333;
+                    margin-bottom: 15px;
+                    line-height: 1.4;
+                }
+
+                .blog-meta {
+                    display: flex;
+                    flex-wrap: wrap;
+                    gap: 20px;
+                    color: #666;
+                    font-size: 14px;
+                    margin-bottom: 20px;
+                }
+
+                .blog-meta span {
+                    display: flex;
+                    align-items: center;
+                    gap: 5px;
+                }
+
+                .blog-cover-large {
+                    width: 100%;
+                    height: 300px;
+                    border-radius: 8px;
+                    overflow: hidden;
+                    margin-bottom: 20px;
+                }
+
+                .cover-image {
+                    width: 100%;
+                    height: 100%;
+                    object-fit: cover;
+                }
+
+                .default-cover-large {
+                    width: 100%;
+                    height: 100%;
+                    background: linear-gradient(135deg, #165DFF 0%, #0e42d2 100%);
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    color: white;
+                    font-size: 48px;
+                }
+
+                .blog-content {
+                    font-size: 16px;
+                    line-height: 1.8;
+                    color: #333;
+                }
+
+                .blog-content h2,
+                .blog-content h3,
+                .blog-content h4 {
+                    margin: 30px 0 15px;
+                    color: #165DFF;
+                    font-weight: 600;
+                }
+
+                .blog-content p {
+                    margin-bottom: 15px;
+                }
+
+                .blog-content ul,
+                .blog-content ol {
+                    margin-bottom: 15px;
+                    padding-left: 30px;
+                }
+
+                .blog-content li {
+                    margin-bottom: 8px;
+                }
+
+                .blog-content pre {
+                    background-color: #f6f8fa;
+                    border-radius: 6px;
+                    padding: 16px;
+                    margin-bottom: 15px;
+                    overflow-x: auto;
+                    font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+                }
+
+                .blog-content code {
+                    background-color: rgba(22, 93, 255, 0.1);
+                    color: #165DFF;
+                    padding: 2px 6px;
+                    border-radius: 4px;
+                    font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+                    font-size: 14px;
+                }
+
+                .blog-content blockquote {
+                    border-left: 4px solid #165DFF;
+                    padding-left: 20px;
+                    margin: 20px 0;
+                    color: #666;
+                    font-style: italic;
+                }
+
+                .blog-tags {
+                    display: flex;
+                    align-items: center;
+                    flex-wrap: wrap;
+                    gap: 10px;
+                    margin: 30px 0;
+                    padding: 20px 0;
+                    border-top: 1px solid #eee;
+                    border-bottom: 1px solid #eee;
+                }
+
+                .tag-label {
+                    font-weight: 600;
+                    color: #333;
+                }
+
+                .blog-tags .tag-item {
+                    display: inline-block;
+                    padding: 4px 12px;
+                    background-color: rgba(22, 93, 255, 0.1);
+                    color: #165DFF;
+                    border-radius: 20px;
+                    font-size: 14px;
+                }
+
+                .blog-navigation {
+                    display: flex;
+                    justify-content: space-between;
+                    margin-top: 30px;
+                    gap: 20px;
+                }
+
+                .nav-item {
+                    flex: 1;
+                    padding: 15px;
+                    border-radius: 6px;
+                    border: 1px solid #eee;
+                    transition: all 0.3s ease;
+                }
+
+                .nav-item:hover {
+                    border-color: #165DFF;
+                    background-color: rgba(22, 93, 255, 0.05);
+                }
+
+                .nav-link {
+                    text-decoration: none;
+                    color: inherit;
+                }
+
+                .nav-label {
+                    font-size: 12px;
+                    color: #666;
+                    margin-bottom: 5px;
+                }
+
+                .nav-title {
+                    font-size: 14px;
+                    color: #333;
+                    font-weight: 500;
+                    overflow: hidden;
+                    text-overflow: ellipsis;
+                    display: -webkit-box;
+                    -webkit-line-clamp: 2;
+                    -webkit-box-orient: vertical;
+                }
+
+                .author-info {
+                    text-align: center;
+                }
+
+                .author-avatar {
+                    width: 80px;
+                    height: 80px;
+                    border-radius: 50%;
+                    background: linear-gradient(135deg, #165DFF 0%, #0e42d2 100%);
+                    margin: 0 auto 15px;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    color: white;
+                    font-size: 32px;
+                }
+
+                .author-name {
+                    font-size: 18px;
+                    font-weight: 600;
+                    margin-bottom: 10px;
+                    color: #333;
+                }
+
+                .author-bio {
+                    color: #666;
+                    font-size: 14px;
+                    line-height: 1.6;
+                }
+
+                .toc {
+                    max-height: 400px;
+                    overflow-y: auto;
+                }
+
+                .toc-list {
+                    list-style: none;
+                    padding-left: 0;
+                    margin: 0;
+                }
+
+                .toc-item {
+                    margin-bottom: 8px;
+                }
+
+                .toc-link {
+                    display: flex;
+                    align-items: center;
+                    gap: 8px;
+                    padding: 8px 12px;
+                    text-decoration: none;
+                    color: #666;
+                    border-radius: 4px;
+                    transition: all 0.3s ease;
+                    font-size: 14px;
+                }
+
+                .toc-link:hover {
+                    background-color: rgba(22, 93, 255, 0.1);
+                    color: #165DFF;
+                }
+
+                .toc-link.active {
+                    background-color: rgba(22, 93, 255, 0.1);
+                    color: #165DFF;
+                    font-weight: 500;
+                }
+
+                .related-list {
+                    list-style: none;
+                    padding-left: 0;
+                    margin: 0;
+                }
+
+                .related-item {
+                    margin-bottom: 12px;
+                }
+
+                .related-link {
+                    display: flex;
+                    align-items: center;
+                    gap: 10px;
+                    padding: 10px;
+                    text-decoration: none;
+                    color: #333;
+                    border-radius: 6px;
+                    transition: all 0.3s ease;
+                    font-size: 14px;
+                }
+
+                .related-link:hover {
+                    background-color: rgba(22, 93, 255, 0.1);
+                    color: #165DFF;
+                }
+
+                .related-link i {
+                    color: #165DFF;
+                    font-size: 12px;
+                }
+
+                .related-title {
+                    flex: 1;
+                    overflow: hidden;
+                    text-overflow: ellipsis;
+                    display: -webkit-box;
+                    -webkit-line-clamp: 2;
+                    -webkit-box-orient: vertical;
+                }
+
+                .toc-empty,
+                .no-related {
+                    text-align: center;
+                    color: #999;
+                    font-size: 14px;
+                    padding: 20px;
+                }
+
+                .error-message {
+                    text-align: center;
+                    padding: 40px 20px;
+                }
+
+                .error-message i {
+                    font-size: 48px;
+                    color: #F5222D;
+                    margin-bottom: 20px;
+                }
+
+                .error-message h3 {
+                    margin-bottom: 10px;
+                    color: #333;
+                }
+
+                .error-message p {
+                    color: #666;
+                    margin-bottom: 10px;
+                }
+
+                @media (max-width: 767px) {
+                    .blog-title {
+                        font-size: 24px;
+                    }
+
+                    .blog-cover-large {
+                        height: 200px;
+                    }
+
+                    .blog-navigation {
+                        flex-direction: column;
+                    }
+                }
+            `;
+        document.head.appendChild(style);
+    }
+</script>
+</body>
+</html>

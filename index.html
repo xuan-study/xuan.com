@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>轩轩的个人网站 - 全栈技术学习成果展示</title>
+    <meta name="description" content="轩轩的个人技术博客，分享Java、MySQL、PHP、HTML5等全栈技术学习心得和项目经验">
+    <meta name="keywords" content="轩轩,个人网站,技术博客,全栈开发,PHP,MySQL,HTML5">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/index.css">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <!-- 图标 -->
+    <link rel="icon" href="images/favicon.ico" type="image/x-icon">
+</head>
+<body>
+<!-- 头部导航 -->
+<header class="header">
+    <div class="container">
+        <nav class="navbar">
+            <a href="index.html" class="logo">
+                <i class="fas fa-code"></i>
+                <span>轩轩的技术博客</span>
+            </a>
+
+            <ul class="nav-links">
+                <li><a href="index.html" class="active"><i class="fas fa-home"></i> 首页</a></li>
+                <li><a href="#blogs"><i class="fas fa-blog"></i> 技术博客</a></li>
+                <li><a href="#learning"><i class="fas fa-graduation-cap"></i> 学习记录</a></li>
+                <li><a href="message.html"><i class="fas fa-comments"></i> 留言板</a></li>
+                <li><a href="admin/login.html"><i class="fas fa-user-shield"></i> 后台管理</a></li>
+            </ul>
+
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="搜索博客...">
+                <button id="searchBtn" class="btn">
+                    <i class="fas fa-search"></i>
+                </button>
+            </div>
+        </nav>
+    </div>
+</header>
+
+<!-- 个人介绍区 -->
+<section class="intro-section">
+    <div class="container">
+        <div class="avatar">
+            <i class="fas fa-user"></i>
+        </div>
+        <div class="intro-text">
+            <h1>我是轩轩!!</h1>
+            <p>全栈技术学习者 | 热爱编程 | 持续进步中</p>
+            <p>这是我的个人技术博客，记录学习PHP、HTML5、MySQL、Java等技术的点滴成长。</p>
+
+            <div class="social-links">
+                <a href="#" class="social-icon" title="GitHub">
+                    <i class="fab fa-github"></i>
+                </a>
+                <a href="#" class="social-icon" title="CSDN">
+                    <i class="fas fa-book"></i>
+                </a>
+                <a href="#" class="social-icon" title="知乎">
+                    <i class="fab fa-zhihu"></i>
+                </a>
+                <a href="#" class="social-icon" title="邮箱">
+                    <i class="fas fa-envelope"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 主要内容区 -->
+<div class="container">
+    <div class="main-content">
+        <!-- 左侧内容区 -->
+        <main class="content-area">
+            <!-- 博客列表 -->
+            <div class="card" id="blogs">
+                <div class="card-header">
+                    <h2 class="card-title">
+                        <i class="fas fa-blog"></i> 最新技术博客
+                    </h2>
+                </div>
+                <div class="blog-list" id="blogList">
+                    <!-- 博客列表将通过JavaScript动态加载 -->
+                    <div class="loading">
+                        <div class="spinner"></div>
+                        <span style="margin-left: 10px;">加载博客中...</span>
+                    </div>
+                </div>
+                <div style="text-align: center; margin-top: 20px;">
+                    <button id="viewMoreBtn" class="btn btn-outline">
+                        <i class="fas fa-arrow-down"></i> 加载更多
+                    </button>
+                </div>
+            </div>
+
+            <!-- 学习记录 -->
+            <div class="card" id="learning">
+                <div class="card-header">
+                    <h2 class="card-title">
+                        <i class="fas fa-graduation-cap"></i> 学习成长轨迹
+                    </h2>
+                </div>
+                <div class="learning-timeline" id="learningTimeline">
+                    <!-- 学习记录将通过JavaScript动态加载 -->
+                    <div class="loading">
+                        <div class="spinner"></div>
+                        <span style="margin-left: 10px;">加载学习记录中...</span>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- 右侧侧边栏 -->
+        <aside class="sidebar">
+            <!-- 个人简介 -->
+            <div class="card sidebar-widget">
+                <div class="widget-title">关于我</div>
+                <div class="about-me">
+                    <p>👋 你好，我是轩轩！</p>
+                    <p>目前正在系统学习全栈开发技术，从Java基础到Web开发，再到数据库设计，一步步构建完整的技术体系。</p>
+                    <p>这个网站是我学习成果的展示平台，记录着我的成长轨迹。</p>
+                    <div style="margin-top: 15px;">
+                        <a href="message.html" class="btn" style="width: 100%;">
+                            <i class="fas fa-comment-dots"></i> 给我留言
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 网站统计 -->
+            <div class="card sidebar-widget">
+                <div class="widget-title">网站统计</div>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-blog"></i>
+                        </div>
+                        <div class="stat-number" id="blogStat">0</div>
+                        <div class="stat-label">技术博客</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-book"></i>
+                        </div>
+                        <div class="stat-number" id="learningStat">0</div>
+                        <div class="stat-label">学习记录</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-comments"></i>
+                        </div>
+                        <div class="stat-number" id="messageStat">0</div>
+                        <div class="stat-label">留言互动</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 博客分类 -->
+            <div class="card sidebar-widget">
+                <div class="widget-title">博客分类</div>
+                <ul class="category-list" id="categoryList">
+                    <!-- 分类将通过JavaScript动态加载 -->
+                    <li class="category-item">
+                        <a href="#" data-category="Java">
+                            Java <span class="category-count">3</span>
+                        </a>
+                    </li>
+                    <li class="category-item">
+                        <a href="#" data-category="MySQL">
+                            MySQL <span class="category-count">2</span>
+                        </a>
+                    </li>
+                    <li class="category-item">
+                        <a href="#" data-category="Web">
+                            Web开发 <span class="category-count">4</span>
+                        </a>
+                    </li>
+                    <li class="category-item">
+                        <a href="#" data-category="PHP">
+                            PHP <span class="category-count">5</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- 标签云 -->
+            <div class="card sidebar-widget">
+                <div class="widget-title">热门标签</div>
+                <div class="tag-cloud">
+                    <a href="#" class="tag-item" data-tag="Java基础">Java基础</a>
+                    <a href="#" class="tag-item" data-tag="数据库">数据库</a>
+                    <a href="#" class="tag-item" data-tag="HTML5">HTML5</a>
+                    <a href="#" class="tag-item" data-tag="CSS3">CSS3</a>
+                    <a href="#" class="tag-item" data-tag="JavaScript">JavaScript</a>
+                    <a href="#" class="tag-item" data-tag="PHP编程">PHP编程</a>
+                    <a href="#" class="tag-item" data-tag="项目实战">项目实战</a>
+                    <a href="#" class="tag-item" data-tag="学习笔记">学习笔记</a>
+                </div>
+            </div>
+        </aside>
+    </div>
+</div>
+
+<!-- 页脚 -->
+<footer class="footer">
+    <div class="container">
+        <div class="footer-links">
+            <a href="index.html">首页</a>
+            <a href="#blogs">技术博客</a>
+            <a href="#learning">学习记录</a>
+            <a href="message.html">留言板</a>
+            <a href="admin/login.html">后台管理</a>
+        </div>
+
+        <div class="copyright">
+            <p>&copy; <span class="current-year">2025</span> 轩轩的个人网站. 保留所有权利.</p>
+            <p>本站基于PHP + HTML5 + MySQL技术栈开发</p>
+        </div>
+    </div>
+</footer>
+
+<!-- 回到顶部按钮 -->
+<button id="scrollToTopBtn" class="scroll-to-top">
+    <i class="fas fa-arrow-up"></i>
+</button>
+
+<!-- JavaScript -->
+<script src="js/common.js"></script>
+<script src="js/index.js"></script>
+
+<!-- 页面加载后执行的脚本 -->
+<script>
+    // 设置滚动到顶部按钮的样式
+    const scrollToTopBtn = document.getElementById('scrollToTopBtn');
+    if (scrollToTopBtn) {
+        scrollToTopBtn.style.cssText = `
+                position: fixed;
+                bottom: 30px;
+                right: 30px;
+                width: 50px;
+                height: 50px;
+                background: var(--primary-color);
+                color: white;
+                border: none;
+                border-radius: 50%;
+                cursor: pointer;
+                display: none;
+                z-index: 999;
+                font-size: 18px;
+                box-shadow: 0 2px 10px rgba(22, 93, 255, 0.3);
+                transition: all 0.3s ease;
+            `;
+
+        scrollToTopBtn.onmouseover = function() {
+            this.style.transform = 'translateY(-3px)';
+            this.style.boxShadow = '0 4px 15px rgba(22, 93, 255, 0.4)';
+        };
+
+        scrollToTopBtn.onmouseout = function() {
+            this.style.transform = 'translateY(0)';
+            this.style.boxShadow = '0 2px 10px rgba(22, 93, 255, 0.3)';
+        };
+    }
+</script>
+</body>
+</html>

@@ -1,0 +1,2520 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>系统设置 - 轩轩的个人网站</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="../css/common.css">
+    <link rel="stylesheet" href="../css/admin.css">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+<!-- 后台布局 -->
+<div class="admin-layout">
+    <!-- 侧边栏 -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <a href="index.html" class="logo">
+                <i class="fas fa-code"></i>
+                <span class="logo-text">轩轩后台</span>
+            </a>
+        </div>
+
+        <ul class="sidebar-menu">
+            <li class="menu-item">
+                <a href="index.html" class="menu-link">
+                    <i class="menu-icon fas fa-tachometer-alt"></i>
+                    <span class="menu-text">仪表盘</span>
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="blog_manage.html" class="menu-link">
+                    <i class="menu-icon fas fa-blog"></i>
+                    <span class="menu-text">博客管理</span>
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="learning_manage.html" class="menu-link">
+                    <i class="menu-icon fas fa-graduation-cap"></i>
+                    <span class="menu-text">学习记录</span>
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="message_manage.html" class="menu-link">
+                    <i class="menu-icon fas fa-comments"></i>
+                    <span class="menu-text">留言管理</span>
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="user_manage.html" class="menu-link">
+                    <i class="menu-icon fas fa-users"></i>
+                    <span class="menu-text">用户管理</span>
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="settings.html" class="menu-link active">
+                    <i class="menu-icon fas fa-cog"></i>
+                    <span class="menu-text">系统设置</span>
+                </a>
+            </li>
+        </ul>
+
+        <div class="sidebar-footer">
+            <a href="#" class="menu-link" id="logoutBtn">
+                <i class="menu-icon fas fa-sign-out-alt"></i>
+                <span class="menu-text">退出登录</span>
+            </a>
+        </div>
+    </aside>
+
+    <!-- 主内容区 -->
+    <main class="main-content">
+        <!-- 顶部导航栏 -->
+        <div class="top-navbar">
+            <button id="toggleSidebar" class="toggle-sidebar">
+                <i class="fas fa-bars"></i>
+            </button>
+
+            <div class="breadcrumb">
+                <a href="index.html"><i class="fas fa-home"></i> 仪表盘</a>
+                <i class="fas fa-chevron-right"></i>
+                <span>系统设置</span>
+            </div>
+
+            <div class="user-info">
+                <div class="user-avatar" id="adminAvatar">
+                    <i class="fas fa-user"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- 系统设置内容 -->
+        <div class="settings-content">
+            <div class="settings-header">
+                <h1 class="page-title">
+                    <i class="fas fa-cog"></i>
+                    系统设置
+                </h1>
+                <p class="page-subtitle">管理网站配置和系统参数</p>
+            </div>
+
+            <!-- 设置选项卡 -->
+            <div class="settings-tabs">
+                <nav class="tabs-nav">
+                    <button class="tab-btn active" data-tab="general">
+                        <i class="fas fa-sliders-h"></i>
+                        <span>常规设置</span>
+                    </button>
+                    <button class="tab-btn" data-tab="site">
+                        <i class="fas fa-globe"></i>
+                        <span>网站设置</span>
+                    </button>
+                    <button class="tab-btn" data-tab="seo">
+                        <i class="fas fa-chart-line"></i>
+                        <span>SEO设置</span>
+                    </button>
+                    <button class="tab-btn" data-tab="email">
+                        <i class="fas fa-envelope"></i>
+                        <span>邮件设置</span>
+                    </button>
+                    <button class="tab-btn" data-tab="security">
+                        <i class="fas fa-shield-alt"></i>
+                        <span>安全设置</span>
+                    </button>
+                    <button class="tab-btn" data-tab="backup">
+                        <i class="fas fa-database"></i>
+                        <span>备份恢复</span>
+                    </button>
+                </nav>
+
+                <!-- 常规设置 -->
+                <div class="tab-content active" id="tab-general">
+                    <div class="settings-form">
+                        <div class="form-section">
+                            <h3><i class="fas fa-info-circle"></i> 基本信息</h3>
+
+                            <div class="form-group">
+                                <label for="siteName" class="form-label">
+                                    <i class="fas fa-font"></i> 网站名称
+                                </label>
+                                <input type="text" id="siteName" class="form-control"
+                                       value="轩轩的个人网站" placeholder="请输入网站名称">
+                                <div class="form-text">显示在浏览器标签页和页面顶部</div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="siteSlogan" class="form-label">
+                                    <i class="fas fa-quote-left"></i> 网站标语
+                                </label>
+                                <input type="text" id="siteSlogan" class="form-control"
+                                       value="记录技术成长，分享学习心得" placeholder="请输入网站标语">
+                                <div class="form-text">显示在首页个人介绍区域</div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="adminEmail" class="form-label">
+                                    <i class="fas fa-at"></i> 管理员邮箱
+                                </label>
+                                <input type="email" id="adminEmail" class="form-control"
+                                       value="admin@example.com" placeholder="请输入管理员邮箱">
+                                <div class="form-text">用于接收系统通知</div>
+                            </div>
+                        </div>
+
+                        <div class="form-section">
+                            <h3><i class="fas fa-language"></i> 语言与区域</h3>
+
+                            <div class="form-row">
+                                <div class="form-col">
+                                    <label for="language" class="form-label">
+                                        <i class="fas fa-language"></i> 系统语言
+                                    </label>
+                                    <select id="language" class="form-control">
+                                        <option value="zh-CN" selected>简体中文</option>
+                                        <option value="zh-TW">繁体中文</option>
+                                        <option value="en-US">English</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-col">
+                                    <label for="timezone" class="form-label">
+                                        <i class="fas fa-clock"></i> 时区设置
+                                    </label>
+                                    <select id="timezone" class="form-control">
+                                        <option value="Asia/Shanghai" selected>中国标准时间 (UTC+8)</option>
+                                        <option value="Asia/Tokyo">日本时间 (UTC+9)</option>
+                                        <option value="America/New_York">美国东部时间 (UTC-5)</option>
+                                        <option value="Europe/London">伦敦时间 (UTC+0)</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="dateFormat" class="form-label">
+                                    <i class="fas fa-calendar-alt"></i> 日期格式
+                                </label>
+                                <select id="dateFormat" class="form-control">
+                                    <option value="YYYY-MM-DD" selected>2024-01-01</option>
+                                    <option value="YYYY/MM/DD">2024/01/01</option>
+                                    <option value="DD/MM/YYYY">01/01/2024</option>
+                                    <option value="MM/DD/YYYY">01/01/2024</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-section">
+                            <h3><i class="fas fa-toggle-on"></i> 功能开关</h3>
+
+                            <div class="switch-group">
+                                <div class="switch-item">
+                                    <div class="switch-info">
+                                        <h4>留言审核</h4>
+                                        <p>启用后所有留言需要管理员审核才能显示</p>
+                                    </div>
+                                    <label class="switch">
+                                        <input type="checkbox" id="commentReview" checked>
+                                        <span class="slider"></span>
+                                    </label>
+                                </div>
+
+                                <div class="switch-item">
+                                    <div class="switch-info">
+                                        <h4>注册功能</h4>
+                                        <p>允许用户注册成为网站会员</p>
+                                    </div>
+                                    <label class="switch">
+                                        <input type="checkbox" id="registration">
+                                        <span class="slider"></span>
+                                    </label>
+                                </div>
+
+                                <div class="switch-item">
+                                    <div class="switch-info">
+                                        <h4>网站维护</h4>
+                                        <p>启用后将显示维护页面</p>
+                                    </div>
+                                    <label class="switch">
+                                        <input type="checkbox" id="maintenanceMode">
+                                        <span class="slider"></span>
+                                    </label>
+                                </div>
+
+                                <div class="switch-item">
+                                    <div class="switch-info">
+                                        <h4>自动备份</h4>
+                                        <p>每天自动备份数据库</p>
+                                    </div>
+                                    <label class="switch">
+                                        <input type="checkbox" id="autoBackup" checked>
+                                        <span class="slider"></span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 网站设置 -->
+                <div class="tab-content" id="tab-site">
+                    <div class="settings-form">
+                        <div class="form-section">
+                            <h3><i class="fas fa-palette"></i> 主题与样式</h3>
+
+                            <div class="form-group">
+                                <label for="themeColor" class="form-label">
+                                    <i class="fas fa-fill-drip"></i> 主题颜色
+                                </label>
+                                <div class="color-picker">
+                                    <div class="color-option" data-color="#165DFF" style="background-color: #165DFF;"></div>
+                                    <div class="color-option" data-color="#52C41A" style="background-color: #52C41A;"></div>
+                                    <div class="color-option" data-color="#FAAD14" style="background-color: #FAAD14;"></div>
+                                    <div class="color-option" data-color="#F5222D" style="background-color: #F5222D;"></div>
+                                    <div class="color-option" data-color="#722ED1" style="background-color: #722ED1;"></div>
+                                    <div class="color-option" data-color="#13C2C2" style="background-color: #13C2C2;"></div>
+                                </div>
+                                <input type="hidden" id="themeColor" value="#165DFF">
+                            </div>
+
+                            <div class="form-group">
+                                <label  class="form-label">
+                                    <i class="fas fa-adjust"></i> 主题模式
+                                </label>
+                                <div class="theme-mode-selector">
+                                    <label class="mode-option">
+                                        <input type="radio" name="themeMode" value="light" checked>
+                                        <div class="mode-content">
+                                            <i class="fas fa-sun"></i>
+                                            <span>浅色模式</span>
+                                        </div>
+                                    </label>
+                                    <label class="mode-option">
+                                        <input type="radio" name="themeMode" value="dark">
+                                        <div class="mode-content">
+                                            <i class="fas fa-moon"></i>
+                                            <span>深色模式</span>
+                                        </div>
+                                    </label>
+                                    <label class="mode-option">
+                                        <input type="radio" name="themeMode" value="auto">
+                                        <div class="mode-content">
+                                            <i class="fas fa-sync-alt"></i>
+                                            <span>自动切换</span>
+                                        </div>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-section">
+                            <h3><i class="fas fa-images"></i> 图片设置</h3>
+
+                            <div class="form-group">
+                                <label for="siteLogo" class="form-label">
+                                    <i class="fas fa-image"></i> 网站Logo
+                                </label>
+                                <div class="file-upload">
+                                    <div class="upload-preview" id="logoPreview">
+                                        <div class="preview-placeholder">
+                                            <i class="fas fa-image"></i>
+                                            <span>点击上传Logo</span>
+                                        </div>
+                                    </div>
+                                    <input type="file" id="siteLogo" accept="image/*">
+                                    <button type="button" class="btn btn-outline upload-btn">
+                                        <i class="fas fa-upload"></i> 选择文件
+                                    </button>
+                                </div>
+                                <div class="form-text">建议尺寸：200×60px，支持PNG、JPG格式</div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="favicon" class="form-label">
+                                    <i class="fas fa-star"></i> 网站图标 (Favicon)
+                                </label>
+                                <div class="file-upload">
+                                    <div class="upload-preview" id="faviconPreview">
+                                        <div class="preview-placeholder">
+                                            <i class="fas fa-star"></i>
+                                            <span>点击上传图标</span>
+                                        </div>
+                                    </div>
+                                    <input type="file" id="favicon" accept="image/*">
+                                    <button type="button" class="btn btn-outline upload-btn">
+                                        <i class="fas fa-upload"></i> 选择文件
+                                    </button>
+                                </div>
+                                <div class="form-text">建议尺寸：32×32px，支持ICO、PNG格式</div>
+                            </div>
+                        </div>
+
+                        <div class="form-section">
+                            <h3><i class="fas fa-code"></i> 自定义代码</h3>
+
+                            <div class="form-group">
+                                <label for="customCSS" class="form-label">
+                                    <i class="fab fa-css3-alt"></i> 自定义CSS
+                                </label>
+                                <textarea id="customCSS" class="form-control code-editor"
+                                          placeholder="/* 在此处添加自定义CSS代码 */"
+                                          rows="6"></textarea>
+                                <div class="form-text">添加自定义样式，会应用到所有页面</div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="customJS" class="form-label">
+                                    <i class="fab fa-js-square"></i> 自定义JavaScript
+                                </label>
+                                <textarea id="customJS" class="form-control code-editor"
+                                          placeholder="// 在此处添加自定义JavaScript代码"
+                                          rows="6"></textarea>
+                                <div class="form-text">添加自定义脚本，会应用到所有页面</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SEO设置 -->
+                <div class="tab-content" id="tab-seo">
+                    <div class="settings-form">
+                        <div class="form-section">
+                            <h3><i class="fas fa-search"></i> 搜索引擎优化</h3>
+
+                            <div class="form-group">
+                                <label for="siteTitle" class="form-label">
+                                    <i class="fas fa-heading"></i> 网站标题
+                                </label>
+                                <input type="text" id="siteTitle" class="form-control"
+                                       value="轩轩的个人网站 | 技术博客与学习记录"
+                                       placeholder="请输入网站标题（用于搜索引擎）">
+                                <div class="form-text">建议长度不超过60个字符</div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="siteDescription" class="form-label">
+                                    <i class="fas fa-align-left"></i> 网站描述
+                                </label>
+                                <textarea id="siteDescription" class="form-control"
+                                          placeholder="请输入网站描述（用于搜索引擎）"
+                                          rows="4">分享Java、PHP、MySQL、Web开发等技术学习心得和项目经验，记录个人技术成长轨迹。</textarea>
+                                <div class="form-text">建议长度不超过160个字符</div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="siteKeywords" class="form-label">
+                                    <i class="fas fa-tags"></i> 网站关键词
+                                </label>
+                                <input type="text" id="siteKeywords" class="form-control"
+                                       value="技术博客,Java学习,PHP开发,MySQL数据库,Web前端,个人网站"
+                                       placeholder="请输入关键词，用逗号分隔">
+                                <div class="form-text">建议不超过10个关键词</div>
+                            </div>
+                        </div>
+
+                        <div class="form-section">
+                            <h3><i class="fas fa-sitemap"></i> Sitemap</h3>
+
+                            <div class="form-group">
+                                <label for="sitemapUrl" class="form-label">
+                                    <i class="fas fa-link"></i> Sitemap地址
+                                </label>
+                                <input type="text" id="sitemapUrl" class="form-control"
+                                       value="https://xuanxuan.com/sitemap.xml" readonly>
+                                <div class="form-text">
+                                    <a href="#" class="btn-link" id="generateSitemap">
+                                        <i class="fas fa-sync-alt"></i> 重新生成Sitemap
+                                    </a>
+                                    <a href="#" class="btn-link" id="pingSearchEngines">
+                                        <i class="fas fa-broadcast-tower"></i> 提交到搜索引擎
+                                    </a>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="robotsTxt" class="form-label">
+                                    <i class="fas fa-robot"></i> Robots.txt
+                                </label>
+                                <textarea id="robotsTxt" class="form-control code-editor" rows="8">User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /php/
+Sitemap: https://xuanxuan.com/sitemap.xml</textarea>
+                                <div class="form-text">配置搜索引擎爬虫规则</div>
+                            </div>
+                        </div>
+
+                        <div class="form-section">
+                            <h3><i class="fas fa-chart-bar"></i> 统计分析</h3>
+
+                            <div class="form-group">
+                                <label for="googleAnalytics" class="form-label">
+                                    <i class="fab fa-google"></i> Google Analytics ID
+                                </label>
+                                <input type="text" id="googleAnalytics" class="form-control"
+                                       placeholder="UA-XXXXXXXXX-X">
+                                <div class="form-text">Google Analytics追踪代码</div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="baiduTongji" class="form-label">
+                                    <i class="fas fa-chart-line"></i> 百度统计代码
+                                </label>
+                                <textarea id="baiduTongji" class="form-control code-editor"
+                                          placeholder="在此处粘贴百度统计代码"
+                                          rows="4"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 邮件设置 -->
+                <div class="tab-content" id="tab-email">
+                    <div class="settings-form">
+                        <div class="form-section">
+                            <h3><i class="fas fa-server"></i> 邮件服务器设置</h3>
+
+                            <div class="form-group">
+                                <label for="mailProtocol" class="form-label">
+                                    <i class="fas fa-exchange-alt"></i> 邮件协议
+                                </label>
+                                <select id="mailProtocol" class="form-control">
+                                    <option value="smtp">SMTP</option>
+                                    <option value="sendmail">Sendmail</option>
+                                    <option value="mail">PHP Mail()</option>
+                                </select>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-col">
+                                    <label for="smtpHost" class="form-label">
+                                        <i class="fas fa-server"></i> SMTP服务器
+                                    </label>
+                                    <input type="text" id="smtpHost" class="form-control"
+                                           placeholder="smtp.example.com">
+                                </div>
+
+                                <div class="form-col">
+                                    <label for="smtpPort" class="form-label">
+                                        <i class="fas fa-plug"></i> 端口号
+                                    </label>
+                                    <input type="number" id="smtpPort" class="form-control"
+                                           value="465" placeholder="465">
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-col">
+                                    <label for="smtpUsername" class="form-label">
+                                        <i class="fas fa-user"></i> 用户名
+                                    </label>
+                                    <input type="text" id="smtpUsername" class="form-control"
+                                           placeholder="user@example.com">
+                                </div>
+
+                                <div class="form-col">
+                                    <label for="smtpPassword" class="form-label">
+                                        <i class="fas fa-key"></i> 密码
+                                    </label>
+                                    <input type="password" id="smtpPassword" class="form-control"
+                                           placeholder="请输入密码">
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="smtpEncryption" class="form-label">
+                                    <i class="fas fa-lock"></i> 加密方式
+                                </label>
+                                <select id="smtpEncryption" class="form-control">
+                                    <option value="ssl">SSL</option>
+                                    <option value="tls">TLS</option>
+                                    <option value="">无加密</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <button type="button" class="btn btn-outline" id="testEmail">
+                                    <i class="fas fa-paper-plane"></i> 测试邮件发送
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="form-section">
+                            <h3><i class="fas fa-envelope-open-text"></i> 邮件模板</h3>
+
+                            <div class="form-group">
+                                <label for="emailFrom" class="form-label">
+                                    <i class="fas fa-envelope"></i> 发件人地址
+                                </label>
+                                <input type="email" id="emailFrom" class="form-control"
+                                       value="noreply@example.com" placeholder="noreply@example.com">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="emailFromName" class="form-label">
+                                    <i class="fas fa-signature"></i> 发件人名称
+                                </label>
+                                <input type="text" id="emailFromName" class="form-control"
+                                       value="轩轩个人网站" placeholder="轩轩个人网站">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="emailTemplate" class="form-label">
+                                    <i class="fas fa-file-alt"></i> 邮件模板
+                                </label>
+                                <textarea id="emailTemplate" class="form-control code-editor" rows="8"><!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>{subject}</title>
+    <style>
+        body { font-family: Arial, sans-serif; line-height: 1.6; color: #333; }
+        .container { max-width: 600px; margin: 0 auto; padding: 20px; }
+        .header { background: #165DFF; color: white; padding: 20px; text-align: center; }
+        .content { background: #f9f9f9; padding: 30px; border-radius: 5px; }
+        .footer { text-align: center; padding: 20px; color: #666; font-size: 12px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>轩轩的个人网站</h1>
+        </div>
+        <div class="content">
+            {content}
+        </div>
+        <div class="footer">
+            <p>此邮件由系统自动发送，请勿直接回复。</p>
+            <p>© 2024 轩轩的个人网站 保留所有权利。</p>
+        </div>
+    </div>
+</body>
+</html></textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 安全设置 -->
+                <div class="tab-content" id="tab-security">
+                    <div class="settings-form">
+                        <div class="form-section">
+                            <h3><i class="fas fa-shield-alt"></i> 安全配置</h3>
+
+                            <div class="switch-group">
+                                <div class="switch-item">
+                                    <div class="switch-info">
+                                        <h4>登录验证码</h4>
+                                        <p>启用后登录需要输入验证码</p>
+                                    </div>
+                                    <label class="switch">
+                                        <input type="checkbox" id="loginCaptcha" checked>
+                                        <span class="slider"></span>
+                                    </label>
+                                </div>
+
+                                <div class="switch-item">
+                                    <div class="switch-info">
+                                        <h4>IP白名单</h4>
+                                        <p>只允许指定IP访问后台</p>
+                                    </div>
+                                    <label class="switch">
+                                        <input type="checkbox" id="ipWhitelist">
+                                        <span class="slider"></span>
+                                    </label>
+                                </div>
+
+                                <div class="switch-item">
+                                    <div class="switch-info">
+                                        <h4>失败登录锁定</h4>
+                                        <p>连续5次失败登录后锁定账号</p>
+                                    </div>
+                                    <label class="switch">
+                                        <input type="checkbox" id="loginLock" checked>
+                                        <span class="slider"></span>
+                                    </label>
+                                </div>
+
+                                <div class="switch-item">
+                                    <div class="switch-info">
+                                        <h4>会话安全</h4>
+                                        <p>每次登录生成新的会话ID</p>
+                                    </div>
+                                    <label class="switch">
+                                        <input type="checkbox" id="sessionSecurity" checked>
+                                        <span class="slider"></span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="loginTimeout" class="form-label">
+                                    <i class="fas fa-hourglass-end"></i> 登录超时时间
+                                </label>
+                                <input type="number" id="loginTimeout" class="form-control"
+                                       value="30" min="5" max="240">
+                                <div class="form-text">用户无操作后自动登出的时间（分钟）</div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="failedAttempts" class="form-label">
+                                    <i class="fas fa-ban"></i> 最大失败登录次数
+                                </label>
+                                <input type="number" id="failedAttempts" class="form-control"
+                                       value="5" min="3" max="10">
+                                <div class="form-text">达到此次数后将锁定账号30分钟</div>
+                            </div>
+                        </div>
+
+                        <div class="form-section">
+                            <h3><i class="fas fa-file-alt"></i> 安全日志</h3>
+
+                            <div class="security-logs">
+                                <div class="log-header">
+                                    <h4>最近安全事件</h4>
+                                    <button class="btn btn-outline" id="clearLogs">
+                                        <i class="fas fa-trash"></i> 清空日志
+                                    </button>
+                                </div>
+
+                                <div class="log-list" id="securityLogs">
+                                    <div class="log-item">
+                                        <div class="log-icon success">
+                                            <i class="fas fa-check-circle"></i>
+                                        </div>
+                                        <div class="log-content">
+                                            <div class="log-message">管理员登录成功</div>
+                                            <div class="log-meta">
+                                                <span class="log-time">2024-01-15 10:30:22</span>
+                                                <span class="log-ip">IP: 192.168.1.100</span>
+                                                <span class="log-user">用户: admin</span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="log-item">
+                                        <div class="log-icon warning">
+                                            <i class="fas fa-exclamation-triangle"></i>
+                                        </div>
+                                        <div class="log-content">
+                                            <div class="log-message">登录失败尝试</div>
+                                            <div class="log-meta">
+                                                <span class="log-time">2024-01-15 09:45:11</span>
+                                                <span class="log-ip">IP: 192.168.1.200</span>
+                                                <span class="log-user">用户: test</span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="log-item">
+                                        <div class="log-icon info">
+                                            <i class="fas fa-info-circle"></i>
+                                        </div>
+                                        <div class="log-content">
+                                            <div class="log-message">密码修改成功</div>
+                                            <div class="log-meta">
+                                                <span class="log-time">2024-01-14 15:20:33</span>
+                                                <span class="log-ip">IP: 192.168.1.100</span>
+                                                <span class="log-user">用户: admin</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="log-stats">
+                                    <div class="stat-item">
+                                        <span class="stat-label">今日登录</span>
+                                        <span class="stat-value">12次</span>
+                                    </div>
+                                    <div class="stat-item">
+                                        <span class="stat-label">失败尝试</span>
+                                        <span class="stat-value">3次</span>
+                                    </div>
+                                    <div class="stat-item">
+                                        <span class="stat-label">可疑IP</span>
+                                        <span class="stat-value">1个</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 备份恢复 -->
+                <div class="tab-content" id="tab-backup">
+                    <div class="settings-form">
+                        <div class="form-section">
+                            <h3><i class="fas fa-download"></i> 数据备份</h3>
+
+                            <div class="backup-options">
+                                <div class="backup-card">
+                                    <div class="backup-icon">
+                                        <i class="fas fa-database"></i>
+                                    </div>
+                                    <div class="backup-content">
+                                        <h4>完整备份</h4>
+                                        <p>备份所有数据，包括用户、博客、留言等</p>
+                                        <div class="backup-info">
+                                            <span><i class="far fa-clock"></i> 约2分钟</span>
+                                            <span><i class="far fa-hdd"></i> 约15MB</span>
+                                        </div>
+                                    </div>
+                                    <button class="btn btn-outline" id="fullBackup">
+                                        <i class="fas fa-play"></i> 开始备份
+                                    </button>
+                                </div>
+
+                                <div class="backup-card">
+                                    <div class="backup-icon">
+                                        <i class="fas fa-file-export"></i>
+                                    </div>
+                                    <div class="backup-content">
+                                        <h4>仅备份数据库</h4>
+                                        <p>只备份数据库结构，不包含上传文件</p>
+                                        <div class="backup-info">
+                                            <span><i class="far fa-clock"></i> 约30秒</span>
+                                            <span><i class="far fa-hdd"></i> 约5MB</span>
+                                        </div>
+                                    </div>
+                                    <button class="btn btn-outline" id="dbBackup">
+                                        <i class="fas fa-play"></i> 开始备份
+                                    </button>
+                                </div>
+
+                                <div class="backup-card">
+                                    <div class="backup-icon">
+                                        <i class="fas fa-history"></i>
+                                    </div>
+                                    <div class="backup-content">
+                                        <h4>自动备份设置</h4>
+                                        <p>配置定期自动备份计划</p>
+                                        <div class="backup-info">
+                                            <span><i class="far fa-calendar"></i> 每天 02:00</span>
+                                            <span><i class="fas fa-sd-card"></i> 保留7天</span>
+                                        </div>
+                                    </div>
+                                    <button class="btn btn-outline" id="autoBackupSettings">
+                                        <i class="fas fa-cog"></i> 设置
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="backup-history">
+                                <h4>备份历史</h4>
+                                <div class="history-list" id="backupHistory">
+                                    <div class="history-item">
+                                        <div class="history-icon success">
+                                            <i class="fas fa-check"></i>
+                                        </div>
+                                        <div class="history-content">
+                                            <div class="history-name">完整备份_20240115_103022.zip</div>
+                                            <div class="history-meta">
+                                                <span>2024-01-15 10:30:22</span>
+                                                <span>15.2 MB</span>
+                                                <span>数据库+文件</span>
+                                            </div>
+                                        </div>
+                                        <div class="history-actions">
+                                            <button class="action-btn restore-btn">
+                                                <i class="fas fa-redo"></i> 恢复
+                                            </button>
+                                            <button class="action-btn download-btn">
+                                                <i class="fas fa-download"></i> 下载
+                                            </button>
+                                            <button class="action-btn delete-btn">
+                                                <i class="fas fa-trash"></i> 删除
+                                            </button>
+                                        </div>
+                                    </div>
+
+                                    <div class="history-item">
+                                        <div class="history-icon success">
+                                            <i class="fas fa-check"></i>
+                                        </div>
+                                        <div class="history-content">
+                                            <div class="history-name">数据库备份_20240114_020000.sql</div>
+                                            <div class="history-meta">
+                                                <span>2024-01-14 02:00:00</span>
+                                                <span>4.8 MB</span>
+                                                <span>仅数据库</span>
+                                            </div>
+                                        </div>
+                                        <div class="history-actions">
+                                            <button class="action-btn restore-btn">
+                                                <i class="fas fa-redo"></i> 恢复
+                                            </button>
+                                            <button class="action-btn download-btn">
+                                                <i class="fas fa-download"></i> 下载
+                                            </button>
+                                            <button class="action-btn delete-btn">
+                                                <i class="fas fa-trash"></i> 删除
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-section">
+                            <h3><i class="fas fa-upload"></i> 数据恢复</h3>
+
+                            <div class="form-group">
+                                <label for="restoreFile" class="form-label">
+                                    <i class="fas fa-file-upload"></i> 选择备份文件
+                                </label>
+                                <div class="file-upload">
+                                    <input type="file" id="restoreFile" accept=".zip,.sql,.gz">
+                                    <div class="upload-area">
+                                        <i class="fas fa-cloud-upload-alt"></i>
+                                        <p>拖放备份文件到这里，或点击选择文件</p>
+                                        <span class="file-hint">支持 ZIP、SQL、GZ 格式</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label">
+                                    <i class="fas fa-tasks"></i> 恢复选项
+                                </label>
+                                <div class="checkbox-group">
+                                    <label class="checkbox">
+                                        <input type="checkbox" id="overwriteData" checked>
+                                        <span class="checkmark"></span>
+                                        <span>覆盖现有数据</span>
+                                    </label>
+                                    <label class="checkbox">
+                                        <input type="checkbox" id="keepUsers">
+                                        <span class="checkmark"></span>
+                                        <span>保留现有用户</span>
+                                    </label>
+                                    <label class="checkbox">
+                                        <input type="checkbox" id="sendNotification">
+                                        <span class="checkmark"></span>
+                                        <span>完成后发送通知</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="warning-box">
+                                <i class="fas fa-exclamation-triangle"></i>
+                                <div class="warning-content">
+                                    <h4>警告</h4>
+                                    <p>数据恢复操作会覆盖当前网站数据，请确保已经备份重要数据。建议在非高峰时段执行此操作。</p>
+                                </div>
+                            </div>
+
+                            <div class="form-actions">
+                                <button class="btn btn-outline" id="validateBackup">
+                                    <i class="fas fa-search"></i> 验证文件
+                                </button>
+                                <button class="btn" id="startRestore">
+                                    <i class="fas fa-redo"></i> 开始恢复
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 保存按钮 -->
+                <div class="settings-footer">
+                    <div class="footer-actions">
+                        <button class="btn btn-outline" id="resetSettings">
+                            <i class="fas fa-undo"></i> 重置
+                        </button>
+                        <button class="btn" id="saveSettings">
+                            <i class="fas fa-save"></i> 保存设置
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+
+<!-- JavaScript -->
+<script src="../js/common.js"></script>
+<script src="../js/admin.js"></script>
+
+<!-- 系统设置脚本 -->
+<script>
+    // 系统设置脚本
+    document.addEventListener('DOMContentLoaded', function() {
+        // 初始化系统设置
+        initSettingsPage();
+
+        // 绑定事件
+        bindSettingsEvents();
+
+        // 加载设置数据
+        loadSettingsData();
+    });
+
+    // 初始化系统设置页面
+    function initSettingsPage() {
+        // 添加系统设置样式
+        addSettingsStyles();
+
+        // 初始化颜色选择器
+        initColorPicker();
+
+        // 初始化代码编辑器
+        initCodeEditors();
+
+        // 初始化文件上传
+        initFileUploads();
+    }
+
+    // 绑定设置事件
+    function bindSettingsEvents() {
+        // 选项卡切换
+        const tabBtns = document.querySelectorAll('.tab-btn');
+        const tabContents = document.querySelectorAll('.tab-content');
+
+        tabBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                // 移除所有激活状态
+                tabBtns.forEach(b => b.classList.remove('active'));
+                tabContents.forEach(c => c.classList.remove('active'));
+
+                // 激活当前选项卡
+                this.classList.add('active');
+                const tabId = this.dataset.tab;
+                document.getElementById(`tab-${tabId}`).classList.add('active');
+            });
+        });
+
+        // 保存设置按钮
+        const saveBtn = document.getElementById('saveSettings');
+        if (saveBtn) {
+            saveBtn.addEventListener('click', saveAllSettings);
+        }
+
+        // 重置设置按钮
+        const resetBtn = document.getElementById('resetSettings');
+        if (resetBtn) {
+            resetBtn.addEventListener('click', resetSettings);
+        }
+
+        // 测试邮件按钮
+        const testEmailBtn = document.getElementById('testEmail');
+        if (testEmailBtn) {
+            testEmailBtn.addEventListener('click', testEmailSettings);
+        }
+
+        // 备份按钮
+        const backupBtns = ['fullBackup', 'dbBackup', 'autoBackupSettings'];
+        backupBtns.forEach(id => {
+            const btn = document.getElementById(id);
+            if (btn) {
+                btn.addEventListener('click', handleBackup);
+            }
+        });
+
+        // 恢复按钮
+        const restoreBtn = document.getElementById('startRestore');
+        if (restoreBtn) {
+            restoreBtn.addEventListener('click', handleRestore);
+        }
+
+        // 验证备份文件按钮
+        const validateBtn = document.getElementById('validateBackup');
+        if (validateBtn) {
+            validateBtn.addEventListener('click', validateBackupFile);
+        }
+
+        // 清空日志按钮
+        const clearLogsBtn = document.getElementById('clearLogs');
+        if (clearLogsBtn) {
+            clearLogsBtn.addEventListener('click', clearSecurityLogs);
+        }
+
+        // 生成Sitemap按钮
+        const generateSitemapBtn = document.getElementById('generateSitemap');
+        if (generateSitemapBtn) {
+            generateSitemapBtn.addEventListener('click', generateSitemap);
+        }
+
+        // 提交到搜索引擎按钮
+        const pingSearchBtn = document.getElementById('pingSearchEngines');
+        if (pingSearchBtn) {
+            pingSearchBtn.addEventListener('click', pingSearchEngines);
+        }
+    }
+
+    // 初始化颜色选择器
+    function initColorPicker() {
+        const colorOptions = document.querySelectorAll('.color-option');
+        const colorInput = document.getElementById('themeColor');
+
+        colorOptions.forEach(option => {
+            option.addEventListener('click', function() {
+                // 移除所有选中状态
+                colorOptions.forEach(opt => opt.classList.remove('active'));
+
+                // 设置选中状态
+                this.classList.add('active');
+
+                // 更新隐藏输入框
+                const color = this.dataset.color;
+                colorInput.value = color;
+
+                // 预览效果
+                previewThemeColor(color);
+            });
+        });
+    }
+
+    // 预览主题颜色
+    function previewThemeColor(color) {
+        // 这里可以添加颜色预览逻辑
+        console.log('主题颜色更改为:', color);
+    }
+
+    // 初始化代码编辑器
+    function initCodeEditors() {
+        // 简单的代码编辑器高亮
+        const codeEditors = document.querySelectorAll('.code-editor');
+
+        codeEditors.forEach(editor => {
+            editor.addEventListener('focus', function() {
+                this.style.fontFamily = "'Consolas', 'Monaco', 'Courier New', monospace";
+                this.style.fontSize = '14px';
+            });
+        });
+    }
+
+    // 初始化文件上传
+    function initFileUploads() {
+        const fileInputs = document.querySelectorAll('input[type="file"]');
+
+        fileInputs.forEach(input => {
+            const previewId = input.id + 'Preview';
+            const preview = document.getElementById(previewId);
+
+            if (preview) {
+                input.addEventListener('change', function(e) {
+                    const file = e.target.files[0];
+                    if (!file) return;
+
+                    // 验证文件类型和大小
+                    if (file.type.startsWith('image/')) {
+                        const reader = new FileReader();
+
+                        reader.onload = function(e) {
+                            preview.innerHTML = `
+                                    <img src="${e.target.result}" alt="预览">
+                                    <div class="file-info">
+                                        <span>${file.name}</span>
+                                        <span>${(file.size / 1024).toFixed(1)}KB</span>
+                                    </div>
+                                `;
+                        };
+
+                        reader.readAsDataURL(file);
+                    } else {
+                        Common.showTip('请选择图片文件', 'error');
+                        this.value = '';
+                    }
+                });
+            }
+        });
+
+        // 拖放上传
+        const uploadAreas = document.querySelectorAll('.upload-area');
+        uploadAreas.forEach(area => {
+            const input = area.parentElement.querySelector('input[type="file"]');
+
+            area.addEventListener('click', () => input.click());
+
+            area.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                area.style.backgroundColor = 'rgba(22, 93, 255, 0.1)';
+            });
+
+            area.addEventListener('dragleave', () => {
+                area.style.backgroundColor = '';
+            });
+
+            area.addEventListener('drop', (e) => {
+                e.preventDefault();
+                area.style.backgroundColor = '';
+
+                if (e.dataTransfer.files.length) {
+                    input.files = e.dataTransfer.files;
+                    input.dispatchEvent(new Event('change'));
+                }
+            });
+        });
+    }
+
+    // 加载设置数据
+    async function loadSettingsData() {
+        try {
+            const response = await fetch('../php/settings_api.php?action=get_settings');
+            const data = await response.json();
+
+            if (data.code === 0) {
+                populateSettingsForm(data.data);
+            }
+        } catch (error) {
+            console.error('加载设置数据失败:', error);
+            Common.showTip('加载设置数据失败', 'error');
+        }
+    }
+
+    // 填充设置表单
+    function populateSettingsForm(settings) {
+        // 这里根据实际API返回的数据结构填充表单
+        // 由于是示例，这里只展示基本逻辑
+
+        if (settings.siteName) {
+            document.getElementById('siteName').value = settings.siteName;
+        }
+
+        if (settings.siteSlogan) {
+            document.getElementById('siteSlogan').value = settings.siteSlogan;
+        }
+
+        // 可以根据实际需要添加更多字段填充逻辑
+    }
+
+    // 保存所有设置
+    async function saveAllSettings() {
+        try {
+            // 收集所有设置数据
+            const settings = collectSettingsData();
+
+            // 验证设置数据
+            if (!validateSettings(settings)) {
+                return;
+            }
+
+            // 显示保存状态
+            const saveBtn = document.getElementById('saveSettings');
+            const originalText = saveBtn.innerHTML;
+            saveBtn.disabled = true;
+            saveBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> 保存中...';
+
+            // 发送保存请求
+            const response = await fetch('../php/settings_api.php', {
+                method: 'POST',
+                body: new URLSearchParams({
+                    action: 'save',
+                    ...settings
+                })
+            });
+
+            const data = await response.json();
+
+            if (data.code === 0) {
+                Common.showTip('设置保存成功', 'success');
+
+                // 如果有需要，可以应用某些设置（如主题颜色）
+                applySettings(settings);
+            } else {
+                throw new Error(data.msg);
+            }
+        } catch (error) {
+            console.error('保存设置失败:', error);
+            Common.showTip('保存失败: ' + error.message, 'error');
+        } finally {
+            // 恢复按钮状态
+            const saveBtn = document.getElementById('saveSettings');
+            if (saveBtn) {
+                saveBtn.disabled = false;
+                saveBtn.innerHTML = '<i class="fas fa-save"></i> 保存设置';
+            }
+        }
+    }
+
+    // 收集设置数据
+    function collectSettingsData() {
+        const settings = {};
+
+        // 常规设置
+        settings.siteName = document.getElementById('siteName').value;
+        settings.siteSlogan = document.getElementById('siteSlogan').value;
+        settings.adminEmail = document.getElementById('adminEmail').value;
+        settings.language = document.getElementById('language').value;
+        settings.timezone = document.getElementById('timezone').value;
+        settings.dateFormat = document.getElementById('dateFormat').value;
+        settings.commentReview = document.getElementById('commentReview').checked;
+        settings.registration = document.getElementById('registration').checked;
+        settings.maintenanceMode = document.getElementById('maintenanceMode').checked;
+        settings.autoBackup = document.getElementById('autoBackup').checked;
+
+        // 网站设置
+        settings.themeColor = document.getElementById('themeColor').value;
+        const themeMode = document.querySelector('input[name="themeMode"]:checked');
+        settings.themeMode = themeMode ? themeMode.value : 'light';
+        settings.customCSS = document.getElementById('customCSS').value;
+        settings.customJS = document.getElementById('customJS').value;
+
+        // SEO设置
+        settings.siteTitle = document.getElementById('siteTitle').value;
+        settings.siteDescription = document.getElementById('siteDescription').value;
+        settings.siteKeywords = document.getElementById('siteKeywords').value;
+        settings.robotsTxt = document.getElementById('robotsTxt').value;
+        settings.googleAnalytics = document.getElementById('googleAnalytics').value;
+        settings.baiduTongji = document.getElementById('baiduTongji').value;
+
+        // 邮件设置
+        settings.mailProtocol = document.getElementById('mailProtocol').value;
+        settings.smtpHost = document.getElementById('smtpHost').value;
+        settings.smtpPort = document.getElementById('smtpPort').value;
+        settings.smtpUsername = document.getElementById('smtpUsername').value;
+        settings.smtpPassword = document.getElementById('smtpPassword').value;
+        settings.smtpEncryption = document.getElementById('smtpEncryption').value;
+        settings.emailFrom = document.getElementById('emailFrom').value;
+        settings.emailFromName = document.getElementById('emailFromName').value;
+        settings.emailTemplate = document.getElementById('emailTemplate').value;
+
+        // 安全设置
+        settings.loginCaptcha = document.getElementById('loginCaptcha').checked;
+        settings.ipWhitelist = document.getElementById('ipWhitelist').checked;
+        settings.loginLock = document.getElementById('loginLock').checked;
+        settings.sessionSecurity = document.getElementById('sessionSecurity').checked;
+        settings.loginTimeout = document.getElementById('loginTimeout').value;
+        settings.failedAttempts = document.getElementById('failedAttempts').value;
+
+        return settings;
+    }
+
+    // 验证设置数据
+    function validateSettings(settings) {
+        // 验证网站名称
+        if (!settings.siteName || settings.siteName.trim() === '') {
+            Common.showTip('网站名称不能为空', 'error');
+            document.getElementById('siteName').focus();
+            return false;
+        }
+
+        // 验证管理员邮箱
+        if (settings.adminEmail && !Common.validateEmail(settings.adminEmail)) {
+            Common.showTip('管理员邮箱格式不正确', 'error');
+            document.getElementById('adminEmail').focus();
+            return false;
+        }
+
+        // 验证邮件设置
+        if (settings.mailProtocol === 'smtp') {
+            if (!settings.smtpHost) {
+                Common.showTip('SMTP服务器不能为空', 'error');
+                document.getElementById('smtpHost').focus();
+                return false;
+            }
+
+            if (!settings.smtpPort || isNaN(settings.smtpPort) || settings.smtpPort <= 0) {
+                Common.showTip('端口号必须为正整数', 'error');
+                document.getElementById('smtpPort').focus();
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    // 应用设置
+    function applySettings(settings) {
+        // 应用主题颜色
+        if (settings.themeColor) {
+            document.documentElement.style.setProperty('--primary-color', settings.themeColor);
+        }
+
+        // 应用自定义CSS
+        if (settings.customCSS) {
+            applyCustomCSS(settings.customCSS);
+        }
+
+        // 应用自定义JS
+        if (settings.customJS) {
+            applyCustomJS(settings.customJS);
+        }
+    }
+
+    // 应用自定义CSS
+    function applyCustomCSS(css) {
+        let styleElement = document.getElementById('custom-css');
+
+        if (!styleElement) {
+            styleElement = document.createElement('style');
+            styleElement.id = 'custom-css';
+            document.head.appendChild(styleElement);
+        }
+
+        styleElement.textContent = css;
+    }
+
+    // 应用自定义JS
+    function applyCustomJS(js) {
+        let scriptElement = document.getElementById('custom-js');
+
+        if (!scriptElement) {
+            scriptElement = document.createElement('script');
+            scriptElement.id = 'custom-js';
+            document.head.appendChild(scriptElement);
+        }
+
+        scriptElement.textContent = js;
+    }
+
+    // 重置设置
+    function resetSettings() {
+        if (confirm('确定要重置所有设置吗？此操作不可撤销。')) {
+            // 重置表单
+            document.querySelectorAll('input[type="text"], input[type="email"], input[type="number"], textarea').forEach(input => {
+                input.value = '';
+            });
+
+            document.querySelectorAll('select').forEach(select => {
+                select.selectedIndex = 0;
+            });
+
+            document.querySelectorAll('input[type="checkbox"]').forEach(checkbox => {
+                checkbox.checked = false;
+            });
+
+            document.querySelectorAll('input[type="radio"]').forEach(radio => {
+                radio.checked = radio.value === 'light';
+            });
+
+            Common.showTip('设置已重置', 'info');
+        }
+    }
+
+    // 测试邮件设置
+    async function testEmailSettings() {
+        try {
+            const email = document.getElementById('adminEmail').value;
+
+            if (!email || !Common.validateEmail(email)) {
+                Common.showTip('请输入有效的邮箱地址', 'error');
+                document.getElementById('adminEmail').focus();
+                return;
+            }
+
+            const testBtn = document.getElementById('testEmail');
+            const originalText = testBtn.innerHTML;
+            testBtn.disabled = true;
+            testBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> 发送中...';
+
+            const response = await fetch('../php/settings_api.php', {
+                method: 'POST',
+                body: new URLSearchParams({
+                    action: 'test_email',
+                    email: email
+                })
+            });
+
+            const data = await response.json();
+
+            if (data.code === 0) {
+                Common.showTip('测试邮件已发送，请检查收件箱', 'success');
+            } else {
+                throw new Error(data.msg);
+            }
+        } catch (error) {
+            console.error('测试邮件发送失败:', error);
+            Common.showTip('发送失败: ' + error.message, 'error');
+        } finally {
+            const testBtn = document.getElementById('testEmail');
+            if (testBtn) {
+                testBtn.disabled = false;
+                testBtn.innerHTML = '<i class="fas fa-paper-plane"></i> 测试邮件发送';
+            }
+        }
+    }
+
+    // 处理备份
+    async function handleBackup(e) {
+        const type = e.target.id.replace('Backup', '');
+
+        try {
+            const response = await fetch('../php/settings_api.php', {
+                method: 'POST',
+                body: new URLSearchParams({
+                    action: 'backup',
+                    type: type
+                })
+            });
+
+            const data = await response.json();
+
+            if (data.code === 0) {
+                Common.showTip('备份任务已开始，请在备份历史中查看进度', 'success');
+                setTimeout(() => {
+                    loadBackupHistory();
+                }, 2000);
+            } else {
+                throw new Error(data.msg);
+            }
+        } catch (error) {
+            console.error('备份失败:', error);
+            Common.showTip('备份失败: ' + error.message, 'error');
+        }
+    }
+
+    // 处理恢复
+    async function handleRestore() {
+        const fileInput = document.getElementById('restoreFile');
+        const file = fileInput.files[0];
+
+        if (!file) {
+            Common.showTip('请选择备份文件', 'error');
+            return;
+        }
+
+        if (!confirm('确定要恢复数据吗？此操作将覆盖当前数据，且不可撤销。')) {
+            return;
+        }
+
+        try {
+            const formData = new FormData();
+            formData.append('action', 'restore');
+            formData.append('file', file);
+            formData.append('overwrite', document.getElementById('overwriteData').checked);
+            formData.append('keep_users', document.getElementById('keepUsers').checked);
+            formData.append('send_notification', document.getElementById('sendNotification').checked);
+
+            const response = await fetch('../php/settings_api.php', {
+                method: 'POST',
+                body: formData
+            });
+
+            const data = await response.json();
+
+            if (data.code === 0) {
+                Common.showTip('数据恢复任务已开始，请稍后刷新页面查看结果', 'success');
+            } else {
+                throw new Error(data.msg);
+            }
+        } catch (error) {
+            console.error('恢复失败:', error);
+            Common.showTip('恢复失败: ' + error.message, 'error');
+        }
+    }
+
+    // 验证备份文件
+    async function validateBackupFile() {
+        const fileInput = document.getElementById('restoreFile');
+        const file = fileInput.files[0];
+
+        if (!file) {
+            Common.showTip('请选择备份文件', 'error');
+            return;
+        }
+
+        try {
+            const formData = new FormData();
+            formData.append('action', 'validate_backup');
+            formData.append('file', file);
+
+            const response = await fetch('../php/settings_api.php', {
+                method: 'POST',
+                body: formData
+            });
+
+            const data = await response.json();
+
+            if (data.code === 0) {
+                Common.showTip('备份文件验证通过', 'success');
+            } else {
+                throw new Error(data.msg);
+            }
+        } catch (error) {
+            console.error('验证失败:', error);
+            Common.showTip('验证失败: ' + error.message, 'error');
+        }
+    }
+
+    // 加载备份历史
+    async function loadBackupHistory() {
+        try {
+            const response = await fetch('../php/settings_api.php?action=backup_history');
+            const data = await response.json();
+
+            if (data.code === 0) {
+                // 更新备份历史列表
+                const historyList = document.getElementById('backupHistory');
+                if (historyList && data.data && data.data.length > 0) {
+                    let html = '';
+                    data.data.forEach(item => {
+                        html += `
+                                <div class="history-item">
+                                    <div class="history-icon success">
+                                        <i class="fas fa-check"></i>
+                                    </div>
+                                    <div class="history-content">
+                                        <div class="history-name">${item.name}</div>
+                                        <div class="history-meta">
+                                            <span>${item.time}</span>
+                                            <span>${item.size}</span>
+                                            <span>${item.type}</span>
+                                        </div>
+                                    </div>
+                                    <div class="history-actions">
+                                        <button class="action-btn restore-btn" data-file="${item.name}">
+                                            <i class="fas fa-redo"></i> 恢复
+                                        </button>
+                                        <button class="action-btn download-btn" data-file="${item.name}">
+                                            <i class="fas fa-download"></i> 下载
+                                        </button>
+                                        <button class="action-btn delete-btn" data-file="${item.name}">
+                                            <i class="fas fa-trash"></i> 删除
+                                        </button>
+                                    </div>
+                                </div>
+                            `;
+                    });
+                    historyList.innerHTML = html;
+                }
+            }
+        } catch (error) {
+            console.error('加载备份历史失败:', error);
+        }
+    }
+
+    // 清空安全日志
+    async function clearSecurityLogs() {
+        if (confirm('确定要清空所有安全日志吗？此操作不可撤销。')) {
+            try {
+                const response = await fetch('../php/settings_api.php', {
+                    method: 'POST',
+                    body: new URLSearchParams({
+                        action: 'clear_logs'
+                    })
+                });
+
+                const data = await response.json();
+
+                if (data.code === 0) {
+                    Common.showTip('安全日志已清空', 'success');
+
+                    // 清空日志列表
+                    const logList = document.getElementById('securityLogs');
+                    if (logList) {
+                        logList.innerHTML = '<div class="no-logs">暂无安全日志</div>';
+                    }
+                }
+            } catch (error) {
+                console.error('清空日志失败:', error);
+                Common.showTip('清空日志失败', 'error');
+            }
+        }
+    }
+
+    // 生成Sitemap
+    async function generateSitemap() {
+        try {
+            const response = await fetch('../php/settings_api.php', {
+                method: 'POST',
+                body: new URLSearchParams({
+                    action: 'generate_sitemap'
+                })
+            });
+
+            const data = await response.json();
+
+            if (data.code === 0) {
+                Common.showTip('Sitemap生成成功', 'success');
+            } else {
+                throw new Error(data.msg);
+            }
+        } catch (error) {
+            console.error('生成Sitemap失败:', error);
+            Common.showTip('生成失败: ' + error.message, 'error');
+        }
+    }
+
+    // 提交到搜索引擎
+    async function pingSearchEngines() {
+        try {
+            const response = await fetch('../php/settings_api.php', {
+                method: 'POST',
+                body: new URLSearchParams({
+                    action: 'ping_search_engines'
+                })
+            });
+
+            const data = await response.json();
+
+            if (data.code === 0) {
+                Common.showTip('已提交到搜索引擎', 'success');
+            } else {
+                throw new Error(data.msg);
+            }
+        } catch (error) {
+            console.error('提交搜索引擎失败:', error);
+            Common.showTip('提交失败: ' + error.message, 'error');
+        }
+    }
+
+    // 添加系统设置样式
+    function addSettingsStyles() {
+        const style = document.createElement('style');
+        style.textContent = `
+                .settings-content {
+                    padding: 30px;
+                    min-height: calc(100vh - 70px);
+                    background: linear-gradient(135deg, #f8fafc 0%, #edf2f7 100%);
+                }
+
+                .settings-header {
+                    margin-bottom: 30px;
+                    padding: 30px;
+                    background: white;
+                    border-radius: 16px;
+                    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+                }
+
+                .page-title {
+                    font-size: 28px;
+                    font-weight: 700;
+                    color: #2d3748;
+                    margin: 0 0 10px 0;
+                    display: flex;
+                    align-items: center;
+                    gap: 15px;
+                }
+
+                .page-title i {
+                    color: var(--primary-color);
+                    background: rgba(22, 93, 255, 0.1);
+                    width: 50px;
+                    height: 50px;
+                    border-radius: 12px;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    font-size: 24px;
+                }
+
+                .page-subtitle {
+                    color: #718096;
+                    font-size: 16px;
+                    margin: 0;
+                }
+
+                /* 选项卡导航 */
+                .settings-tabs {
+                    background: white;
+                    border-radius: 16px;
+                    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+                    overflow: hidden;
+                }
+
+                .tabs-nav {
+                    display: flex;
+                    background: #f8fafc;
+                    border-bottom: 1px solid #e2e8f0;
+                    padding: 0 20px;
+                    overflow-x: auto;
+                }
+
+                .tab-btn {
+                    display: flex;
+                    align-items: center;
+                    gap: 10px;
+                    padding: 20px 25px;
+                    background: none;
+                    border: none;
+                    color: #718096;
+                    font-size: 15px;
+                    font-weight: 600;
+                    cursor: pointer;
+                    transition: all 0.3s ease;
+                    white-space: nowrap;
+                    border-bottom: 3px solid transparent;
+                }
+
+                .tab-btn:hover {
+                    color: var(--primary-color);
+                    background: rgba(22, 93, 255, 0.05);
+                }
+
+                .tab-btn.active {
+                    color: var(--primary-color);
+                    border-bottom-color: var(--primary-color);
+                    background: white;
+                }
+
+                .tab-btn i {
+                    font-size: 18px;
+                }
+
+                /* 选项卡内容 */
+                .tab-content {
+                    display: none;
+                    padding: 0;
+                }
+
+                .tab-content.active {
+                    display: block;
+                }
+
+                .settings-form {
+                    padding: 30px;
+                }
+
+                .form-section {
+                    margin-bottom: 40px;
+                    padding-bottom: 30px;
+                    border-bottom: 1px solid #e2e8f0;
+                }
+
+                .form-section:last-child {
+                    border-bottom: none;
+                    margin-bottom: 0;
+                    padding-bottom: 0;
+                }
+
+                .form-section h3 {
+                    font-size: 18px;
+                    font-weight: 700;
+                    color: #2d3748;
+                    margin: 0 0 25px 0;
+                    display: flex;
+                    align-items: center;
+                    gap: 10px;
+                }
+
+                .form-section h3 i {
+                    color: var(--primary-color);
+                }
+
+                /* 表单布局 */
+                .form-row {
+                    display: flex;
+                    gap: 20px;
+                    margin-bottom: 20px;
+                }
+
+                .form-col {
+                    flex: 1;
+                }
+
+                /* 开关组件 */
+                .switch-group {
+                    display: flex;
+                    flex-direction: column;
+                    gap: 20px;
+                }
+
+                .switch-item {
+                    display: flex;
+                    align-items: center;
+                    justify-content: space-between;
+                    padding: 20px;
+                    background: #f8fafc;
+                    border-radius: 12px;
+                    transition: all 0.3s ease;
+                }
+
+                .switch-item:hover {
+                    background: #edf2f7;
+                }
+
+                .switch-info h4 {
+                    font-size: 16px;
+                    font-weight: 600;
+                    color: #2d3748;
+                    margin: 0 0 5px 0;
+                }
+
+                .switch-info p {
+                    color: #718096;
+                    font-size: 14px;
+                    margin: 0;
+                }
+
+                .switch {
+                    position: relative;
+                    display: inline-block;
+                    width: 52px;
+                    height: 26px;
+                }
+
+                .switch input {
+                    opacity: 0;
+                    width: 0;
+                    height: 0;
+                }
+
+                .slider {
+                    position: absolute;
+                    cursor: pointer;
+                    top: 0;
+                    left: 0;
+                    right: 0;
+                    bottom: 0;
+                    background-color: #cbd5e0;
+                    transition: .4s;
+                    border-radius: 34px;
+                }
+
+                .slider:before {
+                    position: absolute;
+                    content: "";
+                    height: 20px;
+                    width: 20px;
+                    left: 3px;
+                    bottom: 3px;
+                    background-color: white;
+                    transition: .4s;
+                    border-radius: 50%;
+                }
+
+                input:checked + .slider {
+                    background-color: var(--primary-color);
+                }
+
+                input:checked + .slider:before {
+                    transform: translateX(26px);
+                }
+
+                /* 颜色选择器 */
+                .color-picker {
+                    display: flex;
+                    gap: 15px;
+                    padding: 15px 0;
+                }
+
+                .color-option {
+                    width: 40px;
+                    height: 40px;
+                    border-radius: 10px;
+                    cursor: pointer;
+                    transition: all 0.3s ease;
+                    border: 3px solid transparent;
+                }
+
+                .color-option:hover {
+                    transform: scale(1.1);
+                }
+
+                .color-option.active {
+                    border-color: #2d3748;
+                    transform: scale(1.1);
+                    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+                }
+
+                /* 主题模式选择器 */
+                .theme-mode-selector {
+                    display: flex;
+                    gap: 15px;
+                    padding: 15px 0;
+                }
+
+                .mode-option {
+                    flex: 1;
+                    cursor: pointer;
+                }
+
+                .mode-option input {
+                    display: none;
+                }
+
+                .mode-content {
+                    display: flex;
+                    flex-direction: column;
+                    align-items: center;
+                    gap: 10px;
+                    padding: 20px;
+                    background: #f8fafc;
+                    border-radius: 12px;
+                    border: 2px solid transparent;
+                    transition: all 0.3s ease;
+                }
+
+                .mode-option input:checked + .mode-content {
+                    background: white;
+                    border-color: var(--primary-color);
+                    box-shadow: 0 4px 12px rgba(22, 93, 255, 0.1);
+                }
+
+                .mode-content i {
+                    font-size: 24px;
+                    color: #718096;
+                }
+
+                .mode-content span {
+                    font-weight: 600;
+                    color: #4a5568;
+                }
+
+                .mode-option input:checked + .mode-content i {
+                    color: var(--primary-color);
+                }
+
+                /* 文件上传区域 */
+                .file-upload {
+                    position: relative;
+                }
+
+                .upload-preview {
+                    margin-bottom: 15px;
+                    border: 2px dashed #e2e8f0;
+                    border-radius: 12px;
+                    padding: 30px;
+                    text-align: center;
+                    background: #f8fafc;
+                    transition: all 0.3s ease;
+                }
+
+                .upload-preview:hover {
+                    border-color: var(--primary-color);
+                    background: rgba(22, 93, 255, 0.05);
+                }
+
+                .preview-placeholder {
+                    color: #a0aec0;
+                }
+
+                .preview-placeholder i {
+                    font-size: 48px;
+                    margin-bottom: 15px;
+                }
+
+                .upload-preview img {
+                    max-width: 200px;
+                    max-height: 100px;
+                    border-radius: 8px;
+                    margin-bottom: 10px;
+                }
+
+                .file-info {
+                    display: flex;
+                    justify-content: space-between;
+                    font-size: 14px;
+                    color: #718096;
+                }
+
+                .upload-area {
+                    border: 2px dashed #e2e8f0;
+                    border-radius: 12px;
+                    padding: 40px 20px;
+                    text-align: center;
+                    cursor: pointer;
+                    transition: all 0.3s ease;
+                }
+
+                .upload-area:hover {
+                    border-color: var(--primary-color);
+                    background: rgba(22, 93, 255, 0.05);
+                }
+
+                .upload-area i {
+                    font-size: 48px;
+                    color: #a0aec0;
+                    margin-bottom: 15px;
+                }
+
+                .upload-area p {
+                    color: #4a5568;
+                    margin: 0 0 10px 0;
+                }
+
+                .file-hint {
+                    color: #a0aec0;
+                    font-size: 14px;
+                }
+
+                /* 代码编辑器 */
+                .code-editor {
+                    font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+                    font-size: 14px;
+                    line-height: 1.5;
+                }
+
+                /* 链接按钮 */
+                .btn-link {
+                    display: inline-flex;
+                    align-items: center;
+                    gap: 6px;
+                    color: var(--primary-color);
+                    text-decoration: none;
+                    font-weight: 600;
+                    font-size: 14px;
+                    margin-right: 20px;
+                    transition: all 0.2s ease;
+                }
+
+                .btn-link:hover {
+                    color: #0e42d2;
+                    text-decoration: underline;
+                }
+
+                /* 安全日志 */
+                .security-logs {
+                    background: #f8fafc;
+                    border-radius: 12px;
+                    padding: 20px;
+                }
+
+                .log-header {
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: center;
+margin-bottom: 20px;
+                }
+
+                .log-list {
+                    display: flex;
+                    flex-direction: column;
+                    gap: 15px;
+                }
+
+                .log-item {
+                    display: flex;
+                    align-items: center;
+                    gap: 15px;
+                    padding: 15px;
+                    background: white;
+                    border-radius: 10px;
+                    border-left: 4px solid transparent;
+                }
+
+                .log-icon {
+                    width: 40px;
+                    height: 40px;
+                    border-radius: 50%;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    font-size: 18px;
+                }
+
+                .log-icon.success {
+                    background: #f6ffed;
+                    color: #52c41a;
+                    border-color: #52c41a;
+                }
+
+                .log-item.success {
+                    border-left-color: #52c41a;
+                }
+
+                .log-icon.warning {
+                    background: #fffbe6;
+                    color: #faad14;
+                    border-color: #faad14;
+                }
+
+                .log-item.warning {
+                    border-left-color: #faad14;
+                }
+
+                .log-icon.info {
+                    background: #e6f7ff;
+                    color: #1890ff;
+                    border-color: #1890ff;
+                }
+
+                .log-item.info {
+                    border-left-color: #1890ff;
+                }
+
+                .log-content {
+                    flex: 1;
+                }
+
+                .log-message {
+                    font-weight: 600;
+                    color: #2d3748;
+                    margin-bottom: 5px;
+                }
+
+                .log-meta {
+                    display: flex;
+                    gap: 15px;
+                    color: #718096;
+                    font-size: 14px;
+                }
+
+                .log-stats {
+                    display: flex;
+                    gap: 30px;
+                    margin-top: 20px;
+                    padding-top: 20px;
+                    border-top: 1px solid #e2e8f0;
+                }
+
+                .stat-item {
+                    display: flex;
+                    flex-direction: column;
+                }
+
+                .stat-label {
+                    color: #718096;
+                    font-size: 14px;
+                }
+
+                .stat-value {
+                    font-weight: 700;
+                    font-size: 24px;
+                    color: #2d3748;
+                }
+
+                /* 备份卡片 */
+                .backup-options {
+                    display: grid;
+                    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+                    gap: 20px;
+                    margin-bottom: 30px;
+                }
+
+                .backup-card {
+                    display: flex;
+                    flex-direction: column;
+                    align-items: center;
+                    text-align: center;
+                    padding: 30px;
+                    background: #f8fafc;
+                    border-radius: 12px;
+                    transition: all 0.3s ease;
+                }
+
+                .backup-card:hover {
+                    transform: translateY(-5px);
+                    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+                    background: white;
+                }
+
+                .backup-icon {
+                    width: 60px;
+                    height: 60px;
+                    background: white;
+                    border-radius: 50%;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    margin-bottom: 20px;
+                    font-size: 24px;
+                    color: var(--primary-color);
+                    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+                }
+
+                .backup-content h4 {
+                    font-size: 18px;
+                    font-weight: 700;
+                    color: #2d3748;
+                    margin: 0 0 10px 0;
+                }
+
+                .backup-content p {
+                    color: #718096;
+                    font-size: 14px;
+                    margin: 0 0 15px 0;
+                    line-height: 1.5;
+                }
+
+                .backup-info {
+                    display: flex;
+                    justify-content: center;
+                    gap: 20px;
+                    margin-bottom: 20px;
+                    color: #a0aec0;
+                    font-size: 13px;
+                }
+
+                /* 备份历史 */
+                .backup-history {
+                    background: #f8fafc;
+                    border-radius: 12px;
+                    padding: 20px;
+                }
+
+                .history-list {
+                    display: flex;
+                    flex-direction: column;
+                    gap: 15px;
+                }
+
+                .history-item {
+                    display: flex;
+                    align-items: center;
+                    gap: 15px;
+                    padding: 15px;
+                    background: white;
+                    border-radius: 10px;
+                }
+
+                .history-icon {
+                    width: 40px;
+                    height: 40px;
+                    border-radius: 50%;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    background: #f6ffed;
+                    color: #52c41a;
+                }
+
+                .history-content {
+                    flex: 1;
+                }
+
+                .history-name {
+                    font-weight: 600;
+                    color: #2d3748;
+                    margin-bottom: 5px;
+                    word-break: break-all;
+                }
+
+                .history-meta {
+                    display: flex;
+                    gap: 15px;
+                    color: #718096;
+                    font-size: 14px;
+                }
+
+                .history-actions {
+                    display: flex;
+                    gap: 10px;
+                }
+
+                .action-btn {
+                    display: inline-flex;
+                    align-items: center;
+                    gap: 5px;
+                    padding: 8px 12px;
+                    border: none;
+                    border-radius: 6px;
+                    font-size: 13px;
+                    font-weight: 600;
+                    cursor: pointer;
+                    transition: all 0.2s ease;
+                }
+
+                .restore-btn {
+                    background: #f6ffed;
+                    color: #52c41a;
+                }
+
+                .restore-btn:hover {
+                    background: #d9f7be;
+                }
+
+                .download-btn {
+                    background: #e6f7ff;
+                    color: #1890ff;
+                }
+
+                .download-btn:hover {
+                    background: #bae7ff;
+                }
+
+                .delete-btn {
+                    background: #fff2f0;
+                    color: #ff4d4f;
+                }
+
+                .delete-btn:hover {
+                    background: #ffccc7;
+                }
+
+                /* 警告框 */
+                .warning-box {
+                    display: flex;
+                    align-items: flex-start;
+                    gap: 15px;
+                    padding: 20px;
+                    background: #fffbe6;
+                    border: 1px solid #ffe58f;
+                    border-radius: 10px;
+                    margin: 20px 0;
+                }
+
+                .warning-box i {
+                    color: #faad14;
+                    font-size: 24px;
+                }
+
+                .warning-content h4 {
+                    color: #d48806;
+                    margin: 0 0 10px 0;
+                }
+
+                .warning-content p {
+                    color: #d48806;
+                    margin: 0;
+                    line-height: 1.5;
+                }
+
+                /* 复选框组 */
+                .checkbox-group {
+                    display: flex;
+                    flex-direction: column;
+                    gap: 15px;
+                }
+
+                .checkbox {
+                    display: flex;
+                    align-items: center;
+                    gap: 10px;
+                    cursor: pointer;
+                }
+
+                .checkbox input {
+                    display: none;
+                }
+
+                .checkmark {
+                    width: 18px;
+                    height: 18px;
+                    border: 2px solid #cbd5e0;
+                    border-radius: 4px;
+                    position: relative;
+                    transition: all 0.2s ease;
+                }
+
+                .checkbox input:checked + .checkmark {
+                    background: var(--primary-color);
+                    border-color: var(--primary-color);
+                }
+
+                .checkmark:after {
+                    content: "";
+                    position: absolute;
+                    display: none;
+                    left: 5px;
+                    top: 2px;
+                    width: 4px;
+                    height: 8px;
+                    border: solid white;
+                    border-width: 0 2px 2px 0;
+                    transform: rotate(45deg);
+                }
+
+                .checkbox input:checked + .checkmark:after {
+                    display: block;
+                }
+
+                /* 表单操作 */
+                .form-actions {
+                    display: flex;
+                    gap: 15px;
+                }
+
+                /* 设置页脚 */
+                .settings-footer {
+                    background: white;
+                    border-top: 1px solid #e2e8f0;
+                    padding: 20px 30px;
+                }
+
+                .footer-actions {
+                    display: flex;
+                    justify-content: flex-end;
+                    gap: 15px;
+                }
+
+                /* 响应式设计 */
+                @media (max-width: 768px) {
+                    .settings-content {
+                        padding: 15px;
+                    }
+
+                    .settings-header {
+                        padding: 20px;
+                        margin-bottom: 20px;
+                    }
+
+                    .page-title {
+                        font-size: 24px;
+                        flex-direction: column;
+                        align-items: flex-start;
+                        gap: 10px;
+                    }
+
+                    .page-title i {
+                        width: 40px;
+                        height: 40px;
+                        font-size: 20px;
+                    }
+
+                    .tabs-nav {
+                        flex-direction: column;
+                        padding: 0;
+                    }
+
+                    .tab-btn {
+                        padding: 15px;
+                        border-bottom: 1px solid #e2e8f0;
+                        border-radius: 0;
+                    }
+
+                    .tab-btn.active {
+                        border-left: 3px solid var(--primary-color);
+                        border-bottom: 1px solid #e2e8f0;
+                    }
+
+                    .settings-form {
+                        padding: 20px;
+                    }
+
+                    .form-row {
+                        flex-direction: column;
+                        gap: 15px;
+                    }
+
+                    .theme-mode-selector {
+                        flex-direction: column;
+                    }
+
+                    .backup-options {
+                        grid-template-columns: 1fr;
+                    }
+
+                    .history-item {
+                        flex-direction: column;
+                        align-items: flex-start;
+                    }
+
+                    .history-actions {
+                        width: 100%;
+                        justify-content: flex-end;
+                    }
+
+                    .log-meta {
+                        flex-direction: column;
+                        gap: 5px;
+                    }
+
+                    .log-stats {
+                        flex-direction: column;
+                        gap: 15px;
+                    }
+
+                    .footer-actions {
+                        flex-direction: column;
+                    }
+                }
+
+                @media (max-width: 480px) {
+                    .form-section {
+                        padding: 15px;
+                        margin-bottom: 20px;
+                    }
+
+                    .form-section h3 {
+                        font-size: 16px;
+                        margin-bottom: 15px;
+                    }
+
+                    .color-picker {
+                        flex-wrap: wrap;
+                    }
+
+                    .backup-card {
+                        padding: 20px;
+                    }
+                }
+            `;
+        document.head.appendChild(style);
+    }
+</script>
+</body>
+</html>

@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>后台登录 - 轩轩的个人网站</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="../css/common.css">
+    <link rel="stylesheet" href="../css/admin.css">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+<div class="login-container">
+    <div class="login-box">
+        <div class="login-header">
+            <h1 class="login-title">
+                <i class="fas fa-user-shield"></i> 后台管理系统
+            </h1>
+            <p class="login-subtitle">轩轩的个人网站后台</p>
+        </div>
+
+        <form id="loginForm" class="login-form">
+            <div class="form-group">
+                <label for="username" class="form-label">
+                    <i class="fas fa-user"></i> 用户名
+                </label>
+                <input type="text" id="username" name="username" class="form-control"
+                       placeholder="请输入用户名" required autofocus>
+            </div>
+
+            <div class="form-group">
+                <label for="password" class="form-label">
+                    <i class="fas fa-lock"></i> 密码
+                </label>
+                <input type="password" id="password" name="password" class="form-control"
+                       placeholder="请输入密码" required>
+            </div>
+
+            <div class="form-group form-check">
+                <input type="checkbox" id="rememberMe" name="rememberMe" class="form-check-input">
+                <label for="rememberMe" class="form-check-label">记住我</label>
+            </div>
+
+            <div class="form-group">
+                <button type="submit" class="btn" style="width: 100%;">
+                    <i class="fas fa-sign-in-alt"></i> 登录
+                </button>
+            </div>
+
+            <div class="login-footer">
+                <p>默认账号：xuan</p>
+                <p>默认密码：123456</p>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- JavaScript -->
+<script src="../js/common.js"></script>
+<script>
+    // 登录页面脚本
+    document.addEventListener('DOMContentLoaded', function() {
+        // 检查是否已登录
+        checkLoginStatus();
+
+        // 绑定登录表单
+        const loginForm = document.getElementById('loginForm');
+        if (loginForm) {
+            loginForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                handleLogin();
+            });
+        }
+
+        // 检查本地存储的记住我状态
+        const rememberMe = localStorage.getItem('remember_me');
+        const savedUsername = localStorage.getItem('saved_username');
+
+        if (rememberMe === 'true' && savedUsername) {
+            document.getElementById('rememberMe').checked = true;
+            document.getElementById('username').value = savedUsername;
+        }
+
+        // 添加登录页样式
+        addLoginStyles();
+    });
+
+    // 检查登录状态
+    function checkLoginStatus() {
+        const isLoggedIn = sessionStorage.getItem('admin_logged_in');
+        if (isLoggedIn === 'true') {
+            // 已登录，跳转到后台首页
+            window.location.href = 'index.html';
+        }
+    }
+
+    // 处理登录
+    async function handleLogin() {
+        const username = document.getElementById('username').value.trim();
+        const password = document.getElementById('password').value.trim();
+        const rememberMe = document.getElementById('rememberMe').checked;
+
+        // 前端验证
+        if (!username) {
+            Common.showTip('请输入用户名', 'error');
+            document.getElementById('username').focus();
+            return;
+        }
+
+        if (!password) {
+            Common.showTip('请输入密码', 'error');
+            document.getElementById('password').focus();
+            return;
+        }
+
+        // 禁用提交按钮，防止重复提交
+        const submitBtn = document.querySelector('#loginForm button[type="submit"]');
+        const originalText = submitBtn.innerHTML;
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> 登录中...';
+
+        try {
+            // 发送登录请求
+            const response = await fetch('../php/login_check.php', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                },
+                body: new URLSearchParams({
+                    action: 'login',
+                    username: username,
+                    password: password
+                })
+            });
+
+            const data = await response.json();
+
+            if (data.code === 0) {
+                // 登录成功
+                Common.showTip('登录成功，正在跳转...', 'success');
+
+                // 保存登录状态
+                sessionStorage.setItem('admin_logged_in', 'true');
+                sessionStorage.setItem('admin_info', JSON.stringify(data.data));
+
+                // 保存记住我状态
+                if (rememberMe) {
+                    localStorage.setItem('remember_me', 'true');
+                    localStorage.setItem('saved_username', username);
+                } else {
+                    localStorage.removeItem('remember_me');
+                    localStorage.removeItem('saved_username');
+                }
+
+                // 延迟跳转
+                setTimeout(() => {
+                    window.location.href = 'index.html';
+                }, 1000);
+            } else {
+                // 登录失败
+                let errorMsg = '登录失败';
+                switch(data.code) {
+                    case 1: errorMsg = '用户名和密码不能为空'; break;
+                    case 2: errorMsg = '用户不存在'; break;
+                    case 3: errorMsg = '密码错误'; break;
+                    default: errorMsg = data.msg || '登录失败';
+                }
+                Common.showTip(errorMsg, 'error');
+
+                // 重新启用提交按钮
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = originalText;
+            }
+        } catch (error) {
+            console.error('登录请求失败:', error);
+            Common.showTip('网络请求失败，请检查网络连接', 'error');
+
+            // 重新启用提交按钮
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = originalText;
+        }
+    }
+
+    // 添加登录页样式
+    function addLoginStyles() {
+        const style = document.createElement('style');
+        style.textContent = `
+                .login-container {
+                    min-height: 100vh;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    background: linear-gradient(135deg, #165DFF 0%, #0e42d2 100%);
+                    padding: 20px;
+                }
+
+                .login-box {
+                    background: white;
+                    border-radius: 12px;
+                    padding: 40px;
+                    width: 100%;
+                    max-width: 400px;
+                    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+                    animation: slideUp 0.5s ease;
+                }
+
+                @keyframes slideUp {
+                    from {
+                        opacity: 0;
+                        transform: translateY(30px);
+                    }
+                    to {
+                        opacity: 1;
+                        transform: translateY(0);
+                    }
+                }
+
+                .login-header {
+                    text-align: center;
+                    margin-bottom: 30px;
+                }
+
+                .login-title {
+                    font-size: 28px;
+                    font-weight: bold;
+                    color: #165DFF;
+                    margin-bottom: 10px;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    gap: 10px;
+                }
+
+                .login-subtitle {
+                    color: #666;
+                    font-size: 14px;
+                }
+
+                .login-form {
+                    margin-top: 20px;
+                }
+
+                .form-check {
+                    display: flex;
+                    align-items: center;
+                    margin-bottom: 20px;
+                }
+
+                .form-check-input {
+                    margin-right: 8px;
+                    width: 16px;
+                    height: 16px;
+                }
+
+                .form-check-label {
+                    font-size: 14px;
+                    color: #666;
+                }
+
+                .login-footer {
+                    margin-top: 30px;
+                    padding-top: 20px;
+                    border-top: 1px solid #eee;
+                    text-align: center;
+                    color: #999;
+                    font-size: 12px;
+                }
+
+                .login-footer p {
+                    margin: 5px 0;
+                }
+
+                @media (max-width: 480px) {
+                    .login-box {
+                        padding: 30px 20px;
+                    }
+
+                    .login-title {
+                        font-size: 24px;
+                    }
+                }
+            `;
+        document.head.appendChild(style);
+    }
+</script>
+</body>
+</html>

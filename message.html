@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>留言板 - 轩轩的个人网站</title>
+    <meta name="description" content="给轩轩留言，交流学习心得，提出宝贵建议">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/index.css">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <!-- 图标 -->
+    <link rel="icon" href="images/favicon.ico" type="image/x-icon">
+</head>
+<body>
+<!-- 头部导航 -->
+<header class="header">
+    <div class="container">
+        <nav class="navbar">
+            <a href="index.html" class="logo">
+                <i class="fas fa-code"></i>
+                <span>轩轩的技术博客</span>
+            </a>
+
+            <ul class="nav-links">
+                <li><a href="index.html"><i class="fas fa-home"></i> 首页</a></li>
+                <li><a href="index.html#blogs"><i class="fas fa-blog"></i> 技术博客</a></li>
+                <li><a href="index.html#learning"><i class="fas fa-graduation-cap"></i> 学习记录</a></li>
+                <li><a href="message.html" class="active"><i class="fas fa-comments"></i> 留言板</a></li>
+                <li><a href="admin/login.html"><i class="fas fa-user-shield"></i> 后台管理</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<!-- 主要内容区 -->
+<div class="container">
+    <div class="main-content">
+        <!-- 左侧内容区 -->
+        <main class="content-area">
+            <!-- 留言表单 -->
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">
+                        <i class="fas fa-pen"></i> 给我留言
+                    </h2>
+                </div>
+                <div class="card-body">
+                    <form id="messageForm" class="message-form">
+                        <div class="form-group">
+                            <label for="visitorName" class="form-label">
+                                <i class="fas fa-user"></i> 你的姓名 *
+                            </label>
+                            <input type="text" id="visitorName" class="form-control"
+                                   placeholder="请输入你的姓名（至少2个字符）" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="visitorEmail" class="form-label">
+                                <i class="fas fa-envelope"></i> 邮箱地址（可选）
+                            </label>
+                            <input type="email" id="visitorEmail" class="form-control"
+                                   placeholder="请输入你的邮箱（便于回复）">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="messageContent" class="form-label">
+                                <i class="fas fa-comment-dots"></i> 留言内容 *
+                            </label>
+                            <textarea id="messageContent" class="form-control"
+                                      placeholder="请输入留言内容（至少5个字符，最多500字符）"
+                                      rows="4" required></textarea>
+                            <div style="text-align: right; margin-top: 5px; font-size: 14px; color: #666;">
+                                <span id="charCount">0</span>/500
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <button type="submit" class="btn" style="width: 100%;">
+                                <i class="far fa-paper-plane"></i> 提交留言
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- 留言列表 -->
+            <div class="card">
+                <div class="card-header" style="display: flex; justify-content: space-between; align-items: center;">
+                    <h2 class="card-title">
+                        <i class="fas fa-comments"></i> 最新留言
+                    </h2>
+                    <button id="refreshMessages" class="btn btn-outline">
+                        <i class="fas fa-sync-alt"></i> 刷新留言
+                    </button>
+                </div>
+                <div class="card-body">
+                    <div id="messageList">
+                        <!-- 留言列表将通过JavaScript动态加载 -->
+                        <div class="loading">
+                            <div class="spinner"></div>
+                            <span style="margin-left: 10px;">加载留言中...</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- 右侧侧边栏 -->
+        <aside class="sidebar">
+            <!-- 留言说明 -->
+            <div class="card sidebar-widget">
+                <div class="widget-title">留言须知</div>
+                <div class="notice-content">
+                    <ul style="list-style: none; padding-left: 0;">
+                        <li style="margin-bottom: 10px; padding-left: 20px; position: relative;">
+                            <i class="fas fa-check-circle" style="color: #52C41A; position: absolute; left: 0;"></i>
+                            欢迎提出宝贵意见和建议
+                        </li>
+                        <li style="margin-bottom: 10px; padding-left: 20px; position: relative;">
+                            <i class="fas fa-check-circle" style="color: #52C41A; position: absolute; left: 0;"></i>
+                            技术问题交流讨论
+                        </li>
+                        <li style="margin-bottom: 10px; padding-left: 20px; position: relative;">
+                            <i class="fas fa-check-circle" style="color: #52C41A; position: absolute; left: 0;"></i>
+                            学习心得分享交流
+                        </li>
+                        <li style="margin-bottom: 10px; padding-left: 20px; position: relative;">
+                            <i class="fas fa-check-circle" style="color: #52C41A; position: absolute; left: 0;"></i>
+                            我会及时回复每条留言
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 联系信息 -->
+            <div class="card sidebar-widget">
+                <div class="widget-title">联系我</div>
+                <div class="contact-info">
+                    <div style="margin-bottom: 15px;">
+                        <i class="fas fa-envelope" style="color: #165DFF; margin-right: 10px;"></i>
+                        <span>邮箱：xuan@example.com</span>
+                    </div>
+                    <div style="margin-bottom: 15px;">
+                        <i class="fab fa-github" style="color: #333; margin-right: 10px;"></i>
+                        <span>GitHub：github.com/xuan</span>
+                    </div>
+                    <div>
+                        <i class="fas fa-map-marker-alt" style="color: #F5222D; margin-right: 10px;"></i>
+                        <span>学习方向：全栈开发/AI技术</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 统计信息 -->
+            <div class="card sidebar-widget">
+                <div class="widget-title">留言统计</div>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-comment"></i>
+                        </div>
+                        <div class="stat-number" id="totalMessages">0</div>
+                        <div class="stat-label">总留言数</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-reply"></i>
+                        </div>
+                        <div class="stat-number" id="repliedMessages">0</div>
+                        <div class="stat-label">已回复</div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+    </div>
+</div>
+
+<!-- 页脚 -->
+<footer class="footer">
+    <div class="container">
+        <div class="footer-links">
+            <a href="index.html">首页</a>
+            <a href="index.html#blogs">技术博客</a>
+            <a href="index.html#learning">学习记录</a>
+            <a href="message.html">留言板</a>
+            <a href="admin/login.html">后台管理</a>
+        </div>
+
+        <div class="copyright">
+            <p>&copy; <span class="current-year">2025</span> 轩轩的个人网站. 保留所有权利.</p>
+            <p>期待你的宝贵留言！</p>
+        </div>
+    </div>
+</footer>
+
+<!-- JavaScript -->
+<script src="js/common.js"></script>
+<script src="js/message.js"></script>
+</body>
+</html>

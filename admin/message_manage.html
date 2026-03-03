@@ -1,0 +1,1250 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>留言管理 - 轩轩的个人网站</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="../css/common.css">
+    <link rel="stylesheet" href="../css/admin.css">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+<!-- 后台布局 -->
+<div class="admin-layout">
+    <!-- 侧边栏 -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <a href="index.html" class="logo">
+                <i class="fas fa-code"></i>
+                <span class="logo-text">轩轩后台</span>
+            </a>
+        </div>
+
+        <ul class="sidebar-menu">
+            <li class="menu-item">
+                <a href="index.html" class="menu-link">
+                    <i class="menu-icon fas fa-tachometer-alt"></i>
+                    <span class="menu-text">仪表盘</span>
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="blog_manage.html" class="menu-link">
+                    <i class="menu-icon fas fa-blog"></i>
+                    <span class="menu-text">博客管理</span>
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="learning_manage.html" class="menu-link">
+                    <i class="menu-icon fas fa-graduation-cap"></i>
+                    <span class="menu-text">学习记录</span>
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="message_manage.html" class="menu-link active">
+                    <i class="menu-icon fas fa-comments"></i>
+                    <span class="menu-text">留言管理</span>
+                    <span class="badge" id="unreadBadge">0</span>
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="user_manage.html" class="menu-link">
+                    <i class="menu-icon fas fa-users"></i>
+                    <span class="menu-text">用户管理</span>
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="settings.html" class="menu-link">
+                    <i class="menu-icon fas fa-cog"></i>
+                    <span class="menu-text">系统设置</span>
+                </a>
+            </li>
+        </ul>
+
+        <div class="sidebar-footer">
+            <a href="#" class="menu-link" id="logoutBtn">
+                <i class="menu-icon fas fa-sign-out-alt"></i>
+                <span class="menu-text">退出登录</span>
+            </a>
+        </div>
+    </aside>
+
+    <!-- 主内容区 -->
+    <main class="main-content">
+        <!-- 顶部导航栏 -->
+        <div class="top-navbar">
+            <button id="toggleSidebar" class="toggle-sidebar">
+                <i class="fas fa-bars"></i>
+            </button>
+
+            <div class="breadcrumb">
+                <a href="index.html"><i class="fas fa-home"></i> 仪表盘</a>
+                <i class="fas fa-chevron-right"></i>
+                <span>留言管理</span>
+            </div>
+
+            <div class="user-info">
+                <div class="user-avatar" id="adminAvatar">
+                    <i class="fas fa-user"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- 留言管理内容 -->
+        <div class="management-content">
+            <!-- 操作栏 -->
+            <div class="action-bar">
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="搜索留言内容或访客姓名...">
+                    <button id="searchBtn" class="btn">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+
+                <div class="action-buttons">
+                    <button id="markAllReadBtn" class="btn btn-outline">
+                        <i class="fas fa-check-double"></i> 标记全部已读
+                    </button>
+                    <button id="refreshBtn" class="btn btn-outline">
+                        <i class="fas fa-sync-alt"></i> 刷新
+                    </button>
+                </div>
+            </div>
+
+            <!-- 筛选栏 -->
+            <div class="filter-bar">
+                <div class="filter-group">
+                    <label>状态：</label>
+                    <select id="statusFilter" class="form-control" style="width: 120px;">
+                        <option value="-1">全部状态</option>
+                        <option value="0">未读</option>
+                        <option value="1">已读</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label>回复状态：</label>
+                    <select id="replyFilter" class="form-control" style="width: 120px;">
+                        <option value="-1">全部</option>
+                        <option value="1">已回复</option>
+                        <option value="0">未回复</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label>时间范围：</label>
+                    <select id="timeFilter" class="form-control" style="width: 150px;">
+                        <option value="all">全部时间</option>
+                        <option value="today">今天</option>
+                        <option value="week">本周</option>
+                        <option value="month">本月</option>
+                        <option value="year">今年</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label>排序：</label>
+                    <select id="sortFilter" class="form-control" style="width: 150px;">
+                        <option value="newest">最新留言</option>
+                        <option value="oldest">最早留言</option>
+                        <option value="unread">未读优先</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- 留言列表 -->
+            <div class="message-list" id="messageList">
+                <!-- 留言数据将通过JavaScript动态加载 -->
+                <div class="loading" style="padding: 40px; text-align: center;">
+                    <div class="spinner"></div>
+                    <p style="margin-top: 15px; color: #666;">加载留言列表中...</p>
+                </div>
+            </div>
+
+            <!-- 分页 -->
+            <div class="pagination" id="pagination">
+                <!-- 分页将通过JavaScript动态生成 -->
+            </div>
+        </div>
+    </main>
+</div>
+
+<!-- 回复对话框 -->
+<div class="modal" id="replyModal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3><i class="fas fa-reply"></i> 回复留言</h3>
+            <button class="modal-close" id="closeReplyModal">&times;</button>
+        </div>
+        <div class="modal-body">
+            <div class="original-message">
+                <div class="message-header">
+                    <div class="message-author" id="modalVisitorName"></div>
+                    <div class="message-time" id="modalCreateTime"></div>
+                </div>
+                <div class="message-content" id="modalContent"></div>
+            </div>
+
+            <form id="replyForm" class="reply-form">
+                <input type="hidden" id="replyMessageId" value="">
+
+                <div class="form-group">
+                    <label for="replyContent" class="form-label">回复内容</label>
+                    <textarea id="replyContent" class="form-control"
+                              placeholder="请输入回复内容（不超过500字符）"
+                              rows="4" required maxlength="500"></textarea>
+                    <div style="text-align: right; margin-top: 5px; font-size: 14px; color: #666;">
+                        <span id="replyCounter">0</span>/500
+                    </div>
+                </div>
+            </form>
+        </div>
+        <div class="modal-footer">
+            <button type="button" class="btn btn-outline" id="cancelReply">取消</button>
+            <button type="button" class="btn" id="submitReply">提交回复</button>
+        </div>
+    </div>
+</div>
+
+<!-- JavaScript -->
+<script src="../js/common.js"></script>
+<script src="../js/admin.js"></script>
+
+<!-- 留言管理脚本 -->
+<script>
+    // 留言管理脚本
+    document.addEventListener('DOMContentLoaded', function() {
+        // 初始化留言管理
+        initMessageManagement();
+
+        // 加载留言列表
+        loadMessageList();
+
+        // 绑定事件
+        bindMessageEvents();
+
+        // 加载统计信息
+        loadMessageStats();
+    });
+
+    // 初始化留言管理
+    function initMessageManagement() {
+        // 更新面包屑导航
+        updateBreadcrumb();
+
+        // 添加留言管理样式
+        addMessageManagementStyles();
+    }
+
+    // 更新面包屑导航
+    function updateBreadcrumb() {
+        const breadcrumb = document.querySelector('.breadcrumb');
+        if (breadcrumb) {
+            const urlParams = new URLSearchParams(window.location.search);
+            const action = urlParams.get('action');
+
+            if (action === 'reply') {
+                breadcrumb.innerHTML += `
+                        <i class="fas fa-chevron-right"></i>
+                        <span>回复留言</span>
+                    `;
+            }
+        }
+    }
+
+    // 加载留言列表
+    async function loadMessageList(page = 1) {
+        try {
+            const search = document.getElementById('searchInput').value;
+            const status = document.getElementById('statusFilter').value;
+            const replyStatus = document.getElementById('replyFilter').value;
+            const timeFilter = document.getElementById('timeFilter').value;
+            const sort = document.getElementById('sortFilter').value;
+
+            // 构建查询参数
+            const params = new URLSearchParams({
+                action: 'admin_list',
+                page: page,
+                limit: 10
+            });
+
+            if (search) params.append('search', search);
+            if (status !== '-1') params.append('is_read', status);
+            if (replyStatus !== '-1') params.append('has_reply', replyStatus);
+            if (timeFilter && timeFilter !== 'all') {
+                // 根据时间范围计算日期
+                const now = new Date();
+                let startDate = '';
+
+                switch(timeFilter) {
+                    case 'today':
+                        startDate = now.toISOString().split('T')[0];
+                        break;
+                    case 'week':
+                        const weekAgo = new Date(now);
+                        weekAgo.setDate(weekAgo.getDate() - 7);
+                        startDate = weekAgo.toISOString().split('T')[0];
+                        break;
+                    case 'month':
+                        const monthAgo = new Date(now);
+                        monthAgo.setMonth(monthAgo.getMonth() - 1);
+                        startDate = monthAgo.toISOString().split('T')[0];
+                        break;
+                    case 'year':
+                        const yearAgo = new Date(now);
+                        yearAgo.setFullYear(yearAgo.getFullYear() - 1);
+                        startDate = yearAgo.toISOString().split('T')[0];
+                        break;
+                }
+
+                if (startDate) {
+                    params.append('start_date', startDate);
+                }
+            }
+            if (sort) {
+                if (sort === 'newest') params.append('order_by', 'create_time DESC');
+                if (sort === 'oldest') params.append('order_by', 'create_time ASC');
+                if (sort === 'unread') params.append('order_by', 'is_read ASC, create_time DESC');
+            }
+
+            const response = await fetch(`../php/message_api.php?${params.toString()}`);
+            const data = await response.json();
+
+            if (data.code === 0) {
+                renderMessageList(data.data.list);
+                renderPagination(data.data.page, data.data.pages);
+
+                // 更新未读数量
+                updateUnreadCount();
+            } else {
+                throw new Error(data.msg);
+            }
+        } catch (error) {
+            console.error('加载留言列表失败:', error);
+            document.getElementById('messageList').innerHTML = `
+                    <div class="error-message" style="text-align: center; padding: 40px;">
+                        <i class="fas fa-exclamation-circle" style="font-size: 48px; color: #F5222D; margin-bottom: 20px;"></i>
+                        <h3 style="margin-bottom: 10px; color: #333;">加载失败</h3>
+                        <p style="color: #666;">${error.message}</p>
+                    </div>
+                `;
+        }
+    }
+
+    // 渲染留言列表
+    function renderMessageList(messages) {
+        const messageList = document.getElementById('messageList');
+
+        if (!messages || messages.length === 0) {
+            messageList.innerHTML = `
+                    <div class="no-messages" style="text-align: center; padding: 60px 20px;">
+                        <i class="far fa-comment-dots" style="font-size: 48px; color: #999; margin-bottom: 20px;"></i>
+                        <h3 style="margin-bottom: 10px; color: #666;">暂无留言</h3>
+                        <p style="color: #999;">快去网站前台看看有没有新留言吧</p>
+                    </div>
+                `;
+            return;
+        }
+
+        let html = '';
+        messages.forEach(message => {
+            const isRead = message.is_read === 1;
+            const hasReply = message.reply && message.reply.trim() !== '';
+
+            html += `
+                    <div class="message-item ${!isRead ? 'unread' : ''}" data-id="${message.id}">
+                        <div class="message-header">
+                            <div class="message-author">
+                                <i class="fas fa-user"></i>
+                                <span>${escapeHtml(message.visitor_name)}</span>
+                                ${message.visitor_email ? `<span class="message-email">(${escapeHtml(message.visitor_email)})</span>` : ''}
+                                ${!isRead ? '<span class="unread-badge">未读</span>' : ''}
+                                ${hasReply ? '<span class="replied-badge">已回复</span>' : ''}
+                            </div>
+                            <div class="message-meta">
+                                <span class="message-time" title="${escapeHtml(message.create_time)}">
+                                    ${Common.formatDate(message.create_time, 'YYYY-MM-DD HH:mm')}
+                                </span>
+                                <span class="message-ip">${message.visitor_ip || ''}</span>
+                            </div>
+                        </div>
+
+                        <div class="message-content">
+                            ${escapeHtml(message.content)}
+                        </div>
+
+                        ${hasReply ? `
+                            <div class="message-reply">
+                                <div class="reply-header">
+                                    <i class="fas fa-reply"></i>
+                                    <span class="reply-label">管理员回复：</span>
+                                    <span class="reply-time">${Common.formatDate(message.reply_time, 'YYYY-MM-DD HH:mm')}</span>
+                                </div>
+                                <div class="reply-content">
+                                    ${escapeHtml(message.reply)}
+                                </div>
+                            </div>
+                        ` : ''}
+
+                        <div class="message-actions">
+                            ${!hasReply ? `
+                                <button class="action-btn reply-btn" data-id="${message.id}">
+                                    <i class="fas fa-reply"></i> 回复
+                                </button>
+                            ` : `
+                                <button class="action-btn edit-reply-btn" data-id="${message.id}">
+                                    <i class="fas fa-edit"></i> 修改回复
+                                </button>
+                            `}
+
+                            <button class="action-btn ${isRead ? 'mark-unread-btn' : 'mark-read-btn'}" data-id="${message.id}">
+                                <i class="fas ${isRead ? 'fa-envelope' : 'fa-envelope-open'}"></i>
+                                ${isRead ? '标记未读' : '标记已读'}
+                            </button>
+
+                            <button class="action-btn delete-btn" data-id="${message.id}" data-type="message">
+                                <i class="fas fa-trash"></i> 删除
+                            </button>
+                        </div>
+                    </div>
+                `;
+        });
+
+        messageList.innerHTML = html;
+    }
+
+    // HTML转义
+    function escapeHtml(text) {
+        const div = document.createElement('div');
+        div.textContent = text;
+        return div.innerHTML;
+    }
+
+    // 渲染分页
+    function renderPagination(currentPage, totalPages) {
+        const pagination = document.getElementById('pagination');
+
+        if (totalPages <= 1) {
+            pagination.innerHTML = '';
+            return;
+        }
+
+        let html = '';
+
+        // 上一页按钮
+        if (currentPage > 1) {
+            html += `<a href="#" class="page-link" data-page="${currentPage - 1}">上一页</a>`;
+        }
+
+        // 页码按钮
+        const startPage = Math.max(1, currentPage - 2);
+        const endPage = Math.min(totalPages, currentPage + 2);
+
+        if (startPage > 1) {
+            html += `<a href="#" class="page-link" data-page="1">1</a>`;
+            if (startPage > 2) {
+                html += `<span class="page-ellipsis">...</span>`;
+            }
+        }
+
+        for (let i = startPage; i <= endPage; i++) {
+            if (i === currentPage) {
+                html += `<span class="page-link active">${i}</span>`;
+            } else {
+                html += `<a href="#" class="page-link" data-page="${i}">${i}</a>`;
+            }
+        }
+
+        if (endPage < totalPages) {
+            if (endPage < totalPages - 1) {
+                html += `<span class="page-ellipsis">...</span>`;
+            }
+            html += `<a href="#" class="page-link" data-page="${totalPages}">${totalPages}</a>`;
+        }
+
+        // 下一页按钮
+        if (currentPage < totalPages) {
+            html += `<a href="#" class="page-link" data-page="${currentPage + 1}">下一页</a>`;
+        }
+
+        pagination.innerHTML = html;
+    }
+
+    // 绑定留言管理事件
+    function bindMessageEvents() {
+        // 搜索
+        const searchBtn = document.getElementById('searchBtn');
+        const searchInput = document.getElementById('searchInput');
+
+        if (searchBtn) {
+            searchBtn.addEventListener('click', () => loadMessageList(1));
+        }
+
+        if (searchInput) {
+            searchInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') loadMessageList(1);
+            });
+        }
+
+        // 刷新
+        const refreshBtn = document.getElementById('refreshBtn');
+        if (refreshBtn) {
+            refreshBtn.addEventListener('click', () => loadMessageList(1));
+        }
+
+        // 标记全部已读
+        const markAllReadBtn = document.getElementById('markAllReadBtn');
+        if (markAllReadBtn) {
+            markAllReadBtn.addEventListener('click', markAllAsRead);
+        }
+
+        // 筛选器
+        const statusFilter = document.getElementById('statusFilter');
+        const replyFilter = document.getElementById('replyFilter');
+        const timeFilter = document.getElementById('timeFilter');
+        const sortFilter = document.getElementById('sortFilter');
+
+        if (statusFilter) {
+            statusFilter.addEventListener('change', () => loadMessageList(1));
+        }
+        if (replyFilter) {
+            replyFilter.addEventListener('change', () => loadMessageList(1));
+        }
+        if (timeFilter) {
+            timeFilter.addEventListener('change', () => loadMessageList(1));
+        }
+        if (sortFilter) {
+            sortFilter.addEventListener('change', () => loadMessageList(1));
+        }
+
+        // 分页
+        document.addEventListener('click', function(e) {
+            if (e.target.classList.contains('page-link') && e.target.tagName === 'A') {
+                e.preventDefault();
+                const page = parseInt(e.target.dataset.page);
+                if (page) {
+                    loadMessageList(page);
+                }
+            }
+        });
+
+        // 留言操作按钮
+        document.addEventListener('click', function(e) {
+            // 回复按钮
+            if (e.target.classList.contains('reply-btn') || e.target.closest('.reply-btn')) {
+                e.preventDefault();
+                const btn = e.target.classList.contains('reply-btn') ? e.target : e.target.closest('.reply-btn');
+                const messageId = btn.dataset.id;
+                openReplyModal(messageId);
+            }
+
+            // 编辑回复按钮
+            if (e.target.classList.contains('edit-reply-btn') || e.target.closest('.edit-reply-btn')) {
+                e.preventDefault();
+                const btn = e.target.classList.contains('edit-reply-btn') ? e.target : e.target.closest('.edit-reply-btn');
+                const messageId = btn.dataset.id;
+                openReplyModal(messageId, true);
+            }
+
+            // 标记已读/未读按钮
+            if (e.target.classList.contains('mark-read-btn') || e.target.closest('.mark-read-btn')) {
+                e.preventDefault();
+                const btn = e.target.classList.contains('mark-read-btn') ? e.target : e.target.closest('.mark-read-btn');
+                const messageId = btn.dataset.id;
+                markAsRead(messageId, 1);
+            }
+
+            if (e.target.classList.contains('mark-unread-btn') || e.target.closest('.mark-unread-btn')) {
+                e.preventDefault();
+                const btn = e.target.classList.contains('mark-unread-btn') ? e.target : e.target.closest('.mark-unread-btn');
+                const messageId = btn.dataset.id;
+                markAsRead(messageId, 0);
+            }
+        });
+
+        // 绑定模态框事件
+        bindModalEvents();
+    }
+
+    // 加载留言统计信息
+    async function loadMessageStats() {
+        try {
+            const response = await fetch('../php/message_api.php?action=admin_stats');
+            const data = await response.json();
+
+            if (data.code === 0) {
+                // 更新未读角标
+                updateUnreadBadge(data.data.unreadMessages);
+            }
+        } catch (error) {
+            console.error('加载留言统计失败:', error);
+        }
+    }
+
+    // 更新未读角标
+    function updateUnreadBadge(unreadCount) {
+        const unreadBadge = document.getElementById('unreadBadge');
+        if (unreadBadge) {
+            if (unreadCount > 0) {
+                unreadBadge.textContent = unreadCount;
+                unreadBadge.style.display = 'inline-block';
+            } else {
+                unreadBadge.style.display = 'none';
+            }
+        }
+    }
+
+    // 更新未读数量（从当前页面数据中计算）
+    function updateUnreadCount() {
+        const unreadItems = document.querySelectorAll('.message-item.unread');
+        updateUnreadBadge(unreadItems.length);
+    }
+
+    // 标记全部已读
+    async function markAllAsRead() {
+        try {
+            const response = await fetch('../php/message_api.php', {
+                method: 'POST',
+                body: new URLSearchParams({
+                    action: 'mark_read',
+                    id: 'all',
+                    is_read: 1
+                })
+            });
+
+            const data = await response.json();
+
+            if (data.code === 0) {
+                Common.showTip('已标记全部留言为已读', 'success');
+                loadMessageList(1);
+            } else {
+                throw new Error(data.msg);
+            }
+        } catch (error) {
+            console.error('标记全部已读失败:', error);
+            Common.showTip('操作失败: ' + error.message, 'error');
+        }
+    }
+
+    // 标记单个留言已读/未读
+    async function markAsRead(messageId, isRead) {
+        try {
+            const response = await fetch('../php/message_api.php', {
+                method: 'POST',
+                body: new URLSearchParams({
+                    action: 'mark_read',
+                    id: messageId,
+                    is_read: isRead
+                })
+            });
+
+            const data = await response.json();
+
+            if (data.code === 0) {
+                Common.showTip(isRead ? '已标记为已读' : '已标记为未读', 'success');
+
+                // 更新UI
+                const messageItem = document.querySelector(`.message-item[data-id="${messageId}"]`);
+                if (messageItem) {
+                    if (isRead) {
+                        messageItem.classList.remove('unread');
+                        const badge = messageItem.querySelector('.unread-badge');
+                        if (badge) badge.remove();
+                    } else {
+                        messageItem.classList.add('unread');
+                        const authorDiv = messageItem.querySelector('.message-author');
+                        if (authorDiv && !authorDiv.querySelector('.unread-badge')) {
+                            authorDiv.innerHTML = `<span class="unread-badge">未读</span>` + authorDiv.innerHTML;
+                        }
+                    }
+
+                    updateUnreadCount();
+                }
+            } else {
+                throw new Error(data.msg);
+            }
+        } catch (error) {
+            console.error('标记已读失败:', error);
+            Common.showTip('操作失败: ' + error.message, 'error');
+        }
+    }
+
+    // 打开回复模态框
+    async function openReplyModal(messageId, isEdit = false) {
+        try {
+            const response = await fetch(`../php/message_api.php?action=detail&id=${messageId}`);
+            const data = await response.json();
+
+            if (data.code === 0) {
+                const message = data.data;
+
+                // 填充模态框内容
+                document.getElementById('modalVisitorName').textContent = message.visitor_name;
+                document.getElementById('modalCreateTime').textContent = Common.formatDate(message.create_time, 'YYYY-MM-DD HH:mm');
+                document.getElementById('modalContent').textContent = message.content;
+                document.getElementById('replyMessageId').value = message.id;
+
+                // 如果有回复，填充回复内容
+                if (isEdit && message.reply) {
+                    document.getElementById('replyContent').value = message.reply;
+                } else {
+                    document.getElementById('replyContent').value = '';
+                }
+
+                // 更新计数器
+                document.getElementById('replyCounter').textContent = (message.reply || '').length;
+
+                // 显示模态框
+                document.getElementById('replyModal').style.display = 'block';
+
+                // 设置回复内容的计数器
+                const replyContent = document.getElementById('replyContent');
+                const replyCounter = document.getElementById('replyCounter');
+
+                replyContent.addEventListener('input', function() {
+                    replyCounter.textContent = this.value.length;
+
+                    if (this.value.length > 500) {
+                        replyCounter.style.color = '#F5222D';
+                    } else if (this.value.length > 450) {
+                        replyCounter.style.color = '#FAAD14';
+                    } else {
+                        replyCounter.style.color = '#666';
+                    }
+                });
+            }
+        } catch (error) {
+            console.error('加载留言详情失败:', error);
+            Common.showTip('加载留言详情失败', 'error');
+        }
+    }
+
+    // 绑定模态框事件
+    function bindModalEvents() {
+        // 关闭模态框按钮
+        const closeBtn = document.getElementById('closeReplyModal');
+        const cancelBtn = document.getElementById('cancelReply');
+        const modal = document.getElementById('replyModal');
+
+        if (closeBtn) {
+            closeBtn.addEventListener('click', () => {
+                modal.style.display = 'none';
+            });
+        }
+
+        if (cancelBtn) {
+            cancelBtn.addEventListener('click', () => {
+                modal.style.display = 'none';
+            });
+        }
+
+        // 点击模态框外部关闭
+        window.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                modal.style.display = 'none';
+            }
+        });
+
+        // 提交回复按钮
+        const submitBtn = document.getElementById('submitReply');
+        if (submitBtn) {
+            submitBtn.addEventListener('click', submitReply);
+        }
+    }
+
+    // 提交回复
+    async function submitReply() {
+        const messageId = document.getElementById('replyMessageId').value;
+        const replyContent = document.getElementById('replyContent').value.trim();
+
+        if (!replyContent) {
+            Common.showTip('请输入回复内容', 'error');
+            document.getElementById('replyContent').focus();
+            return;
+        }
+
+        if (replyContent.length > 500) {
+            Common.showTip('回复内容不能超过500字符', 'error');
+            document.getElementById('replyContent').focus();
+            return;
+        }
+
+        try {
+            const response = await fetch('../php/message_api.php', {
+                method: 'POST',
+                body: new URLSearchParams({
+                    action: 'reply',
+                    id: messageId,
+                    reply: replyContent
+                })
+            });
+
+            const data = await response.json();
+
+            if (data.code === 0) {
+                Common.showTip('回复成功', 'success');
+
+                // 关闭模态框
+                document.getElementById('replyModal').style.display = 'none';
+
+                // 重新加载留言列表
+                setTimeout(() => {
+                    loadMessageList(1);
+                }, 500);
+            } else {
+                throw new Error(data.msg);
+            }
+        } catch (error) {
+            console.error('回复留言失败:', error);
+            Common.showTip('回复失败: ' + error.message, 'error');
+        }
+    }
+
+    // 添加留言管理样式
+    function addMessageManagementStyles() {
+        const style = document.createElement('style');
+        style.textContent = `
+                .management-content {
+                    padding: 20px;
+                }
+
+                .action-bar {
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: center;
+                    margin-bottom: 20px;
+                    padding: 20px;
+                    background: white;
+                    border-radius: 8px;
+                    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+                }
+
+                .search-box {
+                    display: flex;
+                    gap: 10px;
+                    flex: 1;
+                    max-width: 400px;
+                }
+
+                .search-box input {
+                    flex: 1;
+                }
+
+                .action-buttons {
+                    display: flex;
+                    gap: 10px;
+                }
+
+                .filter-bar {
+                    display: flex;
+                    gap: 20px;
+                    margin-bottom: 20px;
+                    padding: 15px 20px;
+                    background: white;
+                    border-radius: 8px;
+                    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+                }
+
+                .filter-group {
+                    display: flex;
+                    align-items: center;
+                    gap: 10px;
+                }
+
+                .filter-group label {
+                    font-weight: 500;
+                    color: #333;
+                    white-space: nowrap;
+                }
+
+                .message-list {
+                    background: white;
+                    border-radius: 8px;
+                    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+                    overflow: hidden;
+                }
+
+                .message-item {
+                    padding: 20px;
+                    border-bottom: 1px solid #eee;
+                    transition: background-color 0.3s ease;
+                }
+
+                .message-item:last-child {
+                    border-bottom: none;
+                }
+
+                .message-item.unread {
+                    background-color: rgba(22, 93, 255, 0.05);
+                }
+
+                .message-item:hover {
+                    background-color: #f8f9fa;
+                }
+
+                .message-header {
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: flex-start;
+                    margin-bottom: 15px;
+                }
+
+                .message-author {
+                    display: flex;
+                    align-items: center;
+                    gap: 10px;
+                    font-weight: 600;
+                    color: #333;
+                }
+
+                .message-author i {
+                    color: #165DFF;
+                }
+
+                .message-email {
+                    color: #666;
+                    font-weight: 400;
+                    font-size: 14px;
+                }
+
+                .unread-badge {
+                    display: inline-block;
+                    padding: 2px 8px;
+                    background-color: #F5222D;
+                    color: white;
+                    font-size: 12px;
+                    border-radius: 10px;
+                    font-weight: 500;
+                }
+
+                .replied-badge {
+                    display: inline-block;
+                    padding: 2px 8px;
+                    background-color: #52C41A;
+                    color: white;
+                    font-size: 12px;
+                    border-radius: 10px;
+                    font-weight: 500;
+                }
+
+                .message-meta {
+                    display: flex;
+                    flex-direction: column;
+                    align-items: flex-end;
+                    gap: 5px;
+                }
+
+                .message-time {
+                    color: #999;
+                    font-size: 12px;
+                }
+
+                .message-ip {
+                    color: #999;
+                    font-size: 12px;
+                    background: #f5f5f5;
+                    padding: 2px 8px;
+                    border-radius: 4px;
+                }
+
+                .message-content {
+                    line-height: 1.6;
+                    color: #333;
+                    margin-bottom: 15px;
+                    padding: 15px;
+                    background-color: #f8f9fa;
+                    border-radius: 6px;
+                    border-left: 4px solid #165DFF;
+                }
+
+                .message-reply {
+                    background-color: rgba(22, 93, 255, 0.05);
+                    border-radius: 6px;
+                    padding: 15px;
+                    margin-bottom: 15px;
+                    border-left: 4px solid #52C41A;
+                }
+
+                .reply-header {
+                    display: flex;
+                    align-items: center;
+                    gap: 10px;
+                    margin-bottom: 10px;
+                }
+
+                .reply-header i {
+                    color: #52C41A;
+                }
+
+                .reply-label {
+                    font-weight: 600;
+                    color: #333;
+                }
+
+                .reply-time {
+                    color: #999;
+                    font-size: 12px;
+                }
+
+                .reply-content {
+                    line-height: 1.6;
+                    color: #333;
+                }
+
+                .message-actions {
+                    display: flex;
+                    gap: 10px;
+                }
+
+                .action-btn {
+                    padding: 6px 12px;
+                    border: none;
+                    border-radius: 4px;
+                    cursor: pointer;
+                    font-size: 12px;
+                    transition: all 0.3s ease;
+                }
+
+                .reply-btn, .edit-reply-btn {
+                    background: rgba(22, 93, 255, 0.1);
+                    color: #165DFF;
+                }
+
+                .reply-btn:hover, .edit-reply-btn:hover {
+                    background: #165DFF;
+                    color: white;
+                }
+
+                .mark-read-btn, .mark-unread-btn {
+                    background: rgba(82, 196, 26, 0.1);
+                    color: #52C41A;
+                }
+
+                .mark-read-btn:hover, .mark-unread-btn:hover {
+                    background: #52C41A;
+                    color: white;
+                }
+
+                .delete-btn {
+                    background: rgba(245, 34, 45, 0.1);
+                    color: #F5222D;
+                }
+
+                .delete-btn:hover {
+                    background: #F5222D;
+                    color: white;
+                }
+
+                /* 模态框样式 */
+                .modal {
+                    display: none;
+                    position: fixed;
+                    top: 0;
+                    left: 0;
+                    width: 100%;
+                    height: 100%;
+                    background-color: rgba(0, 0, 0, 0.5);
+                    z-index: 1000;
+                    align-items: center;
+                    justify-content: center;
+                }
+
+                .modal-content {
+                    background: white;
+                    border-radius: 8px;
+                    width: 90%;
+                    max-width: 600px;
+                    max-height: 80vh;
+                    display: flex;
+                    flex-direction: column;
+                    overflow: hidden;
+                    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+                    animation: modalFadeIn 0.3s ease;
+                }
+
+                @keyframes modalFadeIn {
+                    from {
+                        opacity: 0;
+                        transform: translateY(-20px);
+                    }
+                    to {
+                        opacity: 1;
+                        transform: translateY(0);
+                    }
+                }
+
+                .modal-header {
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: center;
+                    padding: 20px;
+                    border-bottom: 1px solid #eee;
+                    background: #f8f9fa;
+                }
+
+                .modal-header h3 {
+                    margin: 0;
+                    color: #333;
+                    font-size: 18px;
+                    display: flex;
+                    align-items: center;
+                    gap: 10px;
+                }
+
+                .modal-close {
+                    background: none;
+                    border: none;
+                    font-size: 24px;
+                    color: #999;
+                    cursor: pointer;
+                    padding: 0;
+                    width: 30px;
+                    height: 30px;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    transition: color 0.3s ease;
+                }
+
+                .modal-close:hover {
+                    color: #F5222D;
+                }
+
+                .modal-body {
+                    flex: 1;
+                    overflow-y: auto;
+                    padding: 20px;
+                }
+
+                .original-message {
+                    margin-bottom: 20px;
+                    padding-bottom: 20px;
+                    border-bottom: 1px solid #eee;
+                }
+
+                .reply-form {
+                    margin-top: 20px;
+                }
+
+                .reply-form .form-label {
+                    display: block;
+                    margin-bottom: 8px;
+                    font-weight: 500;
+                    color: #333;
+                }
+
+                .reply-form .form-control {
+                    width: 100%;
+                    padding: 12px;
+                    border: 1px solid #ddd;
+                    border-radius: 6px;
+                    font-size: 14px;
+                    resize: vertical;
+                    min-height: 100px;
+                }
+
+                .reply-form .form-control:focus {
+                    outline: none;
+                    border-color: #165DFF;
+                    box-shadow: 0 0 0 3px rgba(22, 93, 255, 0.1);
+                }
+
+                .modal-footer {
+                    display: flex;
+                    justify-content: flex-end;
+                    gap: 10px;
+                    padding: 20px;
+                    border-top: 1px solid #eee;
+                    background: #f8f9fa;
+                }
+
+                .modal-footer .btn {
+                    padding: 10px 24px;
+                }
+
+                .pagination {
+                    display: flex;
+                    justify-content: center;
+                    gap: 8px;
+                    margin-top: 30px;
+                }
+
+                .page-link {
+                    display: inline-block;
+                    padding: 8px 16px;
+                    border: 1px solid #ddd;
+                    border-radius: 4px;
+                    text-decoration: none;
+                    color: #333;
+                    transition: all 0.3s ease;
+                }
+
+                .page-link:hover {
+                    background: #f8f9fa;
+                    border-color: #165DFF;
+                }
+
+                .page-link.active {
+                    background: #165DFF;
+                    color: white;
+                    border-color: #165DFF;
+                }
+
+                .page-ellipsis {
+                    padding: 8px 12px;
+                    color: #999;
+                }
+
+                @media (max-width: 991px) {
+                    .action-bar {
+                        flex-direction: column;
+                        gap: 15px;
+                        align-items: stretch;
+                    }
+
+                    .search-box {
+                        max-width: 100%;
+                    }
+
+                    .filter-bar {
+                        flex-direction: column;
+                        gap: 15px;
+                    }
+
+                    .message-header {
+                        flex-direction: column;
+                        align-items: flex-start;
+                        gap: 10px;
+                    }
+
+                    .message-meta {
+                        align-items: flex-start;
+                    }
+
+                    .message-actions {
+                        flex-wrap: wrap;
+                    }
+                }
+
+                @media (max-width: 767px) {
+                    .modal-content {
+                        width: 95%;
+                    }
+
+                    .modal-footer {
+                        flex-direction: column;
+                    }
+
+                    .modal-footer .btn {
+                        width: 100%;
+                    }
+                }
+            `;
+        document.head.appendChild(style);
+    }
+</script>
+</body>
+</html>
